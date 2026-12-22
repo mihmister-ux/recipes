@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a9553a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23a9553a'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='42' font-weight='bold' text-anchor='middle' fill='%23f7f3eb'%3EР%3C/text%3E%3C/svg%3E">
+<title>Рецепты · домашняя кухня</title>
+<style>
+:root{
+  --bg:#faf7f2; --card:#fffdf9; --card2:#f7f3eb; --ink:#221f1b; --muted:#6f665c; --faint:#8b8175;
+  --line:#e6ded2; --line2:#d9d0c1; --accent:#a9553a; --accent-d:#8d422c; --beige:#f2ece2;
+  --serif:Constantia,"PT Serif",Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --shadow:0 1px 2px rgba(60,45,30,.05),0 6px 18px rgba(60,45,30,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+/* ---------- шапка ---------- */
+header.top{position:sticky;top:0;z-index:30;background:rgba(250,247,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:12px;padding:10px 0 8px}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0;flex:1}
+.brand b{font:700 25px/1 var(--serif);letter-spacing:.03em;white-space:nowrap}
+.brand span{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-btns{display:flex;gap:6px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:600;line-height:1.1;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.btn:hover{border-color:#c9bfae;background:#fff}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-d);border-color:var(--accent-d)}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.ghost:hover{background:var(--beige)}
+.btn.active{background:#f3e3dc;border-color:#d9a895;color:#8d422c}
+.btn .cnt{background:rgba(0,0,0,.08);border-radius:999px;padding:0 6px;font-size:11.5px;min-width:18px;text-align:center}
+.btn.primary .cnt{background:rgba(255,255,255,.22)}
+.btn svg{width:16px;height:16px;flex:none}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid transparent;background:transparent;flex:none}
+.icon-btn:hover{background:var(--beige)}
+.icon-btn:focus{outline:none}
+.icon-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.icon-btn svg{width:19px;height:19px}
+.star{color:#c9bfae}
+.star.on{color:#d99a1f}
+.star.on svg{fill:#d99a1f}
+/* ---------- поиск и фильтры ---------- */
+.controls{padding:6px 0 4px}
+.search{position:relative}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--faint);pointer-events:none}
+.search input{width:100%;padding:11px 40px 11px 40px;border:1px solid var(--line2);border-radius:12px;background:var(--card);font-size:15.5px;outline:none;box-shadow:inset 0 1px 2px rgba(60,45,30,.03)}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(169,85,58,.12)}
+.search .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--faint);width:30px;height:30px;border-radius:50%;display:none;align-items:center;justify-content:center}
+.search .clr:hover{background:var(--beige)}
+.search.has .clr{display:inline-flex}
+.search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.filters{display:flex;align-items:center;gap:8px;padding:9px 0 2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.filters::-webkit-scrollbar{display:none}
+.chips{display:flex;gap:6px;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:5px 10px;font-size:13px;font-weight:600;white-space:nowrap;color:#3b352e}
+.chip:hover{border-color:#c9bfae}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--c,#a9553a);flex:none}
+.chip.on .dot{box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+.chip .n{opacity:.6;font-weight:500}
+.sep-v{width:1px;height:20px;background:var(--line2);flex:none;margin:0 2px}
+.status{display:flex;align-items:center;gap:8px;padding:8px 0 2px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.status b{color:var(--ink)}
+.link-btn{border:0;background:none;padding:0;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+/* ---------- холодильник ---------- */
+.fridge-panel{margin:8px 0 4px;background:var(--card2);border:1px solid var(--line);border-left:3.2px solid #3f7f7a;border-radius:0 12px 12px 0;padding:12px 14px}
+.fridge-panel h3{margin:0 0 3px;font:700 16px var(--serif)}
+.fridge-panel p.hint{margin:0 0 9px;font-size:13px;color:var(--muted)}
+.fridge-add{display:flex;gap:8px;max-width:560px}
+.fridge-add input{flex:1;min-width:0;padding:9px 11px;border:1px solid var(--line2);border-radius:10px;background:var(--card);outline:none}
+.fridge-add input:focus{border-color:#3f7f7a;box-shadow:0 0 0 3px rgba(63,127,122,.14)}
+.selected{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}
+.sel-chip{display:inline-flex;align-items:center;gap:5px;background:#e7f1ef;border:1px solid #b9d6d2;color:#265854;border-radius:999px;padding:3px 4px 3px 10px;font-size:13px;font-weight:600}
+.sel-chip button{border:0;background:transparent;color:#265854;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:0;font-size:15px;line-height:1}
+.sel-chip button:hover{background:rgba(38,88,84,.12)}
+.popular{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.popular .chip{background:var(--card);font-weight:500;font-size:12.5px;padding:4px 9px}
+.popular .chip.added{background:#e7f1ef;border-color:#b9d6d2;color:#265854}
+/* ---------- сетка рецептов ---------- */
+main{padding-bottom:60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;margin-top:10px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-left:3.2px solid var(--c,#a9553a);border-radius:0 12px 12px 0;padding:13px 14px 12px 15px;box-shadow:var(--shadow);cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s;min-width:0}
+.card:hover{transform:translateY(-1px);box-shadow:0 2px 4px rgba(60,45,30,.06),0 10px 24px rgba(60,45,30,.09)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card-top{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--c,#a9553a);text-transform:uppercase}
+.card-top .secname{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-top .num{white-space:nowrap}
+.card-top .mine{font-weight:600;letter-spacing:0;text-transform:none;background:#f3e3dc;color:#8d422c;border-radius:999px;padding:1px 7px;font-size:11px}
+.card .star{margin:-4px -6px -4px 0}
+.card h3{margin:6px 0 6px;font:700 17.5px/1.22 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12.5px;color:var(--muted);margin-bottom:7px}
+.card .meta span{display:inline-flex;align-items:center;gap:4px}
+.card .meta svg{width:13px;height:13px;flex:none;opacity:.75}
+.card .ing-prev{margin:0;padding:0;list-style:none;font:13.2px/1.42 var(--serif);color:#4d463e;border-top:1px solid var(--line);padding-top:7px}
+.card .ing-prev li{padding-left:10px;position:relative;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .ing-prev li::before{content:"·";position:absolute;left:0;color:var(--c,#a9553a);font-weight:700}
+.card .ing-prev .more{color:var(--faint);font-style:italic;font-size:12px}
+.card .fridge-badge{margin-top:8px;font-size:12px;line-height:1.35;border-radius:8px;padding:5px 8px;background:#e7f1ef;color:#265854;font-weight:600}
+.card .fridge-badge.part{background:#f6efe0;color:#6b5420}
+.card .fridge-badge small{display:block;font-weight:400;opacity:.85;margin-top:1px}
+.empty{text-align:center;padding:46px 16px;color:var(--muted)}
+.empty b{display:block;font:700 21px var(--serif);color:var(--ink);margin-bottom:6px}
+/* ---------- модальные окна ---------- */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(34,31,27,.45);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
+.overlay.open{display:flex}
+.modal{background:var(--bg);width:min(760px,100%);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.28);overflow:hidden;border-top:4px solid var(--c,#a9553a);margin:auto 0}
+.modal-head{display:flex;align-items:flex-start;gap:10px;padding:16px 18px 10px}
+.modal-head .htxt{flex:1;min-width:0}
+.modal-head .kicker{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c,#a9553a);margin-bottom:4px}
+.modal-head h2{margin:0;font:700 25px/1.15 var(--serif);overflow-wrap:anywhere}
+.modal-body{padding:0 18px 18px}
+.modal .meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:13.5px;margin:2px 0 12px}
+.modal .meta span{display:inline-flex;align-items:center;gap:5px}
+.modal .meta svg{width:14px;height:14px;opacity:.75}
+.mgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px;border-top:1px solid var(--line);padding-top:12px}
+.mgrid h4{margin:0 0 7px;font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--c,#a9553a)}
+.ing-list{list-style:none;margin:0;padding:0}
+.ing-list .grp{font:700 13.5px var(--serif);color:var(--muted);margin:6px 0 2px}
+.ing-list li.item{font:14.5px/1.4 var(--serif);padding:3px 0 3px 15px;position:relative;cursor:pointer;border-radius:6px}
+.ing-list li.item::before{content:"·";position:absolute;left:2px;color:var(--c,#a9553a);font-weight:700}
+.ing-list li.item .nm{font-weight:700}
+.ing-list li.item .qt{color:var(--muted)}
+.ing-list li.item.done{opacity:.45;text-decoration:line-through}
+.steps-list{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps-list li{position:relative;padding:3px 0 6px 26px;font:14.8px/1.42 var(--serif);cursor:pointer;border-radius:6px}
+.steps-list li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:4px;width:19px;height:19px;border-radius:50%;background:var(--c,#a9553a);color:#fff;font:700 11.5px/19px var(--sans);text-align:center}
+.steps-list li.done{opacity:.45;text-decoration:line-through}
+.steps-list li.done::before{opacity:1;text-decoration:none}
+.tip{margin-top:8px;font:italic 13.8px/1.4 var(--serif);color:var(--muted);border-left:2px solid var(--line2);padding-left:9px}
+.nosteps{font:italic 14px var(--serif);color:var(--faint)}
+.modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);align-items:center}
+.modal-actions .sp{flex:1}
+.btn.danger{border-color:#d9a895;color:#8d422c}
+.btn.danger:hover{background:#fbece7}
+/* ---------- форма ---------- */
+.form{padding:4px 18px 18px;display:grid;gap:12px}
+.form .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;letter-spacing:.02em}
+.field input,.field select,.field textarea{width:100%;padding:9px 11px;border:1px solid var(--line2);border-radius:10px;background:var(--card);outline:none;font-size:14.5px}
+.field textarea{resize:vertical;min-height:84px;line-height:1.45}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(169,85,58,.12)}
+.field .hint{font-size:12px;color:var(--faint);margin-top:3px}
+.form-actions{display:flex;gap:8px;justify-content:flex-end;align-items:center;padding-top:4px}
+.form-err{color:#a12f1c;font-size:13px;margin-right:auto}
+/* ---------- меню и тосты ---------- */
+.menu{position:absolute;right:16px;top:54px;z-index:50;background:var(--card);border:1px solid var(--line2);border-radius:12px;box-shadow:0 12px 32px rgba(60,45,30,.18);padding:6px;min-width:240px;display:none}
+.menu.open{display:block}
+.menu button{display:flex;width:100%;align-items:center;gap:9px;border:0;background:transparent;padding:9px 10px;border-radius:8px;font-size:13.5px;text-align:left}
+.menu button:hover{background:var(--beige)}
+.menu .muted{font-size:12px;color:var(--faint);padding:4px 10px 6px;border-top:1px solid var(--line);margin-top:4px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;z-index:90;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:720px){
+  .brand b{font-size:21px}
+  .brand span{display:none}
+  .btn .lbl{display:none}
+  .btn{padding:7px 10px}
+  .top-in{padding:8px 0 6px}
+  .grid{grid-template-columns:1fr}
+  .mgrid{grid-template-columns:1fr;gap:14px}
+  .form .row2{grid-template-columns:1fr}
+  .overlay{padding:0;align-items:stretch}
+  .modal{border-radius:0;min-height:100%;border-top-width:4px}
+  .modal-head{padding:14px 14px 8px}
+  .modal-body{padding:0 14px 18px}
+  .form{padding:4px 14px 18px}
+  .modal-head h2{font-size:22px}
+  .menu{right:8px;top:50px}
+}
+@media print{
+  header.top,.controls,.fridge-panel,.status,.overlay,.toast,.menu{display:none!important}
+  body{background:#fff}
+  .grid{display:block}
+  .card{break-inside:avoid;box-shadow:none;margin-bottom:10px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand"><b>РЕЦЕПТЫ</b><span id="brandSub">домашняя кухня</span></div>
+    <div class="top-btns">
+      <button class="btn" id="fridgeToggle" title="Что в холодильнике?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M9 6.5v1.5M9 13.5v2"/></svg><span class="lbl">Холодильник</span></button>
+      <button class="btn" id="favBtn" title="Избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z"/></svg><span class="lbl">Избранное</span><span class="cnt" id="favCnt">0</span></button>
+      <button class="btn primary" id="addBtn" title="Добавить рецепт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Рецепт</span></button>
+      <button class="icon-btn" id="menuBtn" title="Ещё" aria-label="Ещё"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+    </div>
+  </div>
+  <div class="wrap controls">
+    <div class="search" id="searchBox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="Поиск по названию, ингредиенту, слову из рецепта…" autocomplete="off" enterkeyhint="search" aria-label="Поиск рецептов">
+      <button class="clr" id="qClr" aria-label="Очистить поиск"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="filters" id="secChips"></div>
+    <div class="filters" id="timeChips" style="padding-top:2px"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="fridge-panel" id="fridgePanel" hidden>
+    <h3>Что в холодильнике?</h3>
+    <p class="hint">Отметь продукты, которые есть, — покажем рецепты, где они используются, и что ещё нужно докупить.</p>
+    <div class="fridge-add">
+      <input id="fridgeInput" list="productList" placeholder="Например: яйца, творог, кабачок…" autocomplete="off">
+      <datalist id="productList"></datalist>
+      <button class="btn" id="fridgeAddBtn">Добавить</button>
+    </div>
+    <div class="selected" id="selectedProducts"></div>
+    <div class="popular" id="popularProducts"></div>
+  </div>
+  <div class="status" id="status"></div>
+  <main>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden><b>Ничего не найдено</b><span>Попробуй изменить запрос или сбросить фильтры.</span><div style="margin-top:12px"><button class="btn" id="resetBtn">Сбросить фильтры</button></div></div>
+  </main>
+</div>
+
+<div class="menu" id="menu">
+  <button id="exportAllBtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Скачать recipes.json (все рецепты)</button>
+  <button id="exportUserBtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Скачать только мои рецепты</button>
+  <button id="importBtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 20h16"/></svg>Импортировать JSON…</button>
+  <div class="muted">Файл recipes.json можно положить в папку проекта и пересобрать книгу PDF и приложение.</div>
+</div>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="modal" id="modal"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script id="data" type="application/json">{"title":"РЕЦЕПТЫ · домашняя кухня","generated":"2026-12-22 18:31","sections":[{"numeral":"I","title":"Первые блюда","count_label":"1 рецепт","color":"#a9553a"},{"numeral":"II","title":"Вторые блюда и закуски","count_label":"16 рецептов","color":"#6b7a3f"},{"numeral":"III","title":"Десерты и выпечка","count_label":"46 рецептов","color":"#b07a2a"},{"numeral":"IV","title":"Напитки и смузи","count_label":"4 рецепта","color":"#3f7f7a"},{"numeral":"V","title":"Соусы, пасты и заготовки","count_label":"6 рецептов","color":"#7a4f6d"}],"recipes":[{"num":50,"section":"I","section_title":"Первые блюда","section_color":"#a9553a","title":"КРЕМ-СУП из запечённых томатов, моркови и чеснока","title_lc":"крем-суп из запеченных томатов, моркови и чеснока","time":"~45 минут","yield":"","minutes":45,"ingredients":[{"text":"Томаты черри или сливовидные — 400–420 г","name":"Томаты черри или сливовидные","qty":"400–420 г","type":"item"},{"text":"Морковь средняя — 4 шт. (~350 г)","name":"Морковь средняя","qty":"4 шт. (~350 г)","type":"item"},{"text":"Чеснок — 1 головка","name":"Чеснок","qty":"1 головка","type":"item"},{"text":"Оливковое масло extra virgin — 2–3 ст. л","name":"Оливковое масло extra virgin","qty":"2–3 ст. л","type":"item"},{"text":"Горячая вода или овощной бульон — по вкусу (для регулировки густоты)","name":"Горячая вода или овощной бульон","qty":"по вкусу (для регулировки густоты)","type":"item"},{"text":"Лимонный сок или белый винный уксус — 1–2 ч. л. (по желанию)","name":"Лимонный сок или белый винный уксус","qty":"1–2 ч. л. (по желанию)","type":"item"},{"text":"Соль, свежемолотый чёрный перец — по вкусу","name":"Соль, свежемолотый чёрный перец","qty":"по вкусу","type":"item"},{"text":"Сливки или кокосовое молоко, свежая зелень — для подачи","name":"Сливки или кокосовое молоко, свежая зелень","qty":"для подачи","type":"item"}],"steps":["Разогреть духовку до 190–200 °C в режиме «верх-низ».","Морковь нарезать крупными кусочками, томаты проколоть ножом в нескольких местах, головку чеснока оставить целой.","Выложить овощи в жаропрочную форму, полить оливковым маслом, посолить и поперчить. Запекать около 30 минут, ориентируясь на мягкость моркови.","Достать чеснок, слегка остудить и выдавить запечённые зубчики из шелухи. Переложить их вместе с томатами и морковью в чашу блендера.","Влить горячую воду или бульон и измельчить до абсолютно гладкой бархатистой консистенции. В конце по желанию добавить лимонный сок или уксус.","Подавать, украсив сливками или кокосовым молоком и свежей зеленью."],"tips":[],"source":"base"},{"num":14,"section":"II","section_title":"Вторые блюда и закуски","section_color":"#6b7a3f","title":"САЛАТ со свёклой и гранатом","title_lc":"салат со свеклой и гранатом","time":"10 минут (из готовой свёклы)","yield":"","minutes":10,"ingredients":[{"text":"Свёкла (запечённая или отварная) — 300 г","name":"Свёкла (запечённая или отварная)","qty":"300 г","type":"item"},{"text":"Зёрна граната — по вкусу","name":"Зёрна граната","qty":"по вкусу","type":"item"},{"text":"Красный лук — 1/2 шт","name":"Красный лук","qty":"1/2 шт","type":"item"},{"text":"Грецкие орехи — 50 г","name":"Грецкие орехи","qty":"50 г","type":"item"},{"text":"Зелень петрушки — по вкусу","name":"Зелень петрушки","qty":"по вкусу","type":"item"},{"type":"heading","text":"Для заправки"},{"text":"оливковое масло — 3 ст. л","name":"оливковое масло","qty":"3 ст. л","type":"item"},{"text":"зернистая горчица — 1 ч. л","name":"зернистая горчица","qty":"1 ч. л","type":"item"},{"text":"лимонный сок — 1 ч. л","name":"лимонный сок","qty":"1 ч. л","type":"item"},{"text":"чеснок — 1/2 зубчика","name":"чеснок","qty":"1/2 зубчика","type":"item"},{"text":"прованские травы — 1 ч. л","name":"прованские травы","qty":"1 ч. л","type":"item"},{"text":"соль и чёрный молотый перец — по вкусу","name":"соль и чёрный молотый перец","qty":"по вкусу","type":"item"}],"steps":["Нарезать свёклу и красный лук, измельчить орехи и зелень, добавить зёрна граната.","Смешать все ингредиенты для заправки, полить салат и перемешать."],"tips":[],"source":"base"},{"num":15,"section":"II","section_title":"Вторые блюда и закуски","section_color":"#6b7a3f","title":"НУТОВЫЕ блинчики / оладьи с зеленью и овощами","title_lc":"нутовые блинчики / оладьи с зеленью и овощами","time":"","yield":"","minutes":null,"ingredients":[{"text":"Нутовая мука — 70 г (около 4–5 ст. л.)","name":"Нутовая мука","qty":"70 г (около 4–5 ст. л.)","type":"item"},{"text":"Вода — около 100 мл","name":"Вода","qty":"около 100 мл","type":"item"},{"text":"Кокосовое молоко — около 50 мл","name":"Кокосовое молоко","qty":"около 50 мл","type":"item"},{"text":"Зелень (укроп, петрушка, зелёный лук) — большой пучок","name":"Зелень (укроп, петрушка, зелёный лук)","qty":"большой пучок","type":"item"},{"text":"Овощи (перец, кабачок — мелко порезанные) — по желанию","name":"Овощи (перец, кабачок","qty":"мелко порезанные) — по желанию","type":"item"},{"text":"Соль, специи (чёрный перец, карри, куркума, паприка и др.) — по вкусу","name":"Соль, специи (чёрный перец, карри, куркума, паприка и др.)","qty":"по вкусу","type":"item"}],"steps":["Смешать нутовую муку, воду, кокосовое молоко, соль и специи до однородного теста.","Добавить мелко нарезанную зелень и овощи, перемешать.","Обжарить на сковороде с двух сторон до румяной корочки."],"tips":[],"source":"base"},{"num":16,"section":"II","section_title":"Вторые блюда и закуски","section_color":"#6b7a3f","title":"КОТЛЕТЫ из горбуши и кабачка","title_lc":"котлеты из горбуши и кабачка","time":"","yield":"","minutes":null,"ingredients":[{"text":"Горбуша в собственном соку (консервы) — 200 г","name":"Горбуша в собственном соку (консервы)","qty":"200 г","type":"item"},{"text":"Кабачок (отжатый) — 200 г","name":"Кабачок (отжатый)","qty":"200 г","type":"item"},{"text":"Сыр — 80 г","name":"Сыр","qty":"80 г","type":"item"},{"text":"Яйцо — 1 шт","name":"Яйцо","qty":"1 шт","type":"item"},{"text":"Мука — 3 ст. л","name":"Мука","qty":"3 ст. л","type":"item"},{"text":"Соль, перец — по вкусу","name":"Соль, перец","qty":"по вкусу","type":"item"}],"steps":["Размять консервированную горбушу вилкой, добавить отжатый натертый кабачок, тертый сыр, яйцо, муку, соль и перец.","Тщательно перемешать до однородности и сформировать котлеты.","Обжарить на сковороде с двух сторон до золотистой корочки. Подавать со сметаной или греческим йогуртом."],"tips":[],"source":"base"},{"num":17,"section":"II","section_title":"Вторые блюда и закуски","section_color":"#6b7a3f","title":"КУРИНАЯ грудка в медово-чесночном соусе с картофелем","title_lc":"куриная грудка в медово-чесночном соусе с картофелем","time":"","yield":"","minutes":null,"ingredients":[{"type":"heading","text":"Для курицы и соуса"},{"text":"куриное филе (грудка) — 700 г","name":"куриное филе (грудка)","qty":"700 г","type":"item"},{"text":"мука — 200 г","name":"мука","qty":"200 г","type":"item"},{"text":"сливочное масло — 80 г (40 г + 40 г)","name":"сливочное масло","qty":"80 г (40 г + 40 г)","type":"item"},{"text":"растительное масло — 20 мл","name":"растительное масло","qty":"20 мл","type":"item"},{"text":"мёд — 50 г","name":"мёд","qty":"50 г","type":"item"},{"text":"соевый соус — 60 мл","name":"соевый соус","qty":"60 мл","type":"item"},{"text":"яблочный уксус — 15 мл","name":"яблочный уксус","qty":"15 мл","type":"item"},{"text":"чеснок — 7 г","name":"чеснок","qty":"7 г","type":"item"},{"text":"зелёный лук — 10 г","name":"зелёный лук","qty":"10 г","type":"item"},{"text":"соль — 4 г","name":"соль","qty":"4 г","type":"item"},{"text":"чёрный перец — 2 г","name":"чёрный перец","qty":"2 г","type":"item"},{"type":"heading","text":"Дополнительно (для гарнира)"},{"text":"картофель — 400 г","name":"картофель","qty":"400 г","type":"item"},{"text":"вода — 1 л","name":"вода","qty":"1 л","type":"item"},{"text":"сливки — 150 г","name":"сливки","qty":"150 г","type":"item"},{"text":"сливочное масло — 30 г","name":"сливочное масло","qty":"30 г","type":"item"},{"text":"чеснок — 10 г","name":"чеснок","qty":"10 г","type":"item"},{"text":"мускатный орех — 3 г","name":"мускатный орех","qty":"3 г","type":"item"},{"text":"сушёный лук — 2 г","name":"сушёный лук","qty":"2 г","type":"item"},{"text":"соль — 2 г","name":"соль","qty":"2 г","type":"item"},{"text":"чёрный перец — 1 г","name":"чёрный перец","qty":"1 г","type":"item"}],"steps":[],"tips":[],"source":"base"},{"num":18,"section":"II","section_title":"Вторые блюда и закуски","section_color":"#6b7a3f","title":"ДОМАШНИЙ плавленый сыр с ветчиной","title_lc":"домашний плавленый сыр с ветчиной","time":"~15 минут","yield":"","minutes":15,"ingredients":[{"text":"Творог 9% — 500 г","name":"Творог 9%","qty":"500 г","type":"item"},{"text":"Яйца — 2 шт","name":"Яйца","qty":"2 шт","type":"item"},{"text":"Сливочное масло — 100 г","name":"Сливочное масло","qty":"100 г","type":"item"},{"text":"Соль — 0,5 ч. л","name":"Соль","qty":"0,5 ч. л","type":"item"},{"text":"Лимонная кислота — 1/3 ч. л","name":"Лимонная кислота","qty":"1/3 ч. л","type":"item"},{"text":"Сода — 1 ч. л","name":"Сода","qty":"1 ч. л","type":"item"},{"text":"Ветчина — по желанию","name":"Ветчина","qty":"по желанию","type":"item"}],"steps":["Соединить творог, яйца, сливочное масло, соль, лимонную кислоту и соду, пробить блендером до однородности.","Поставить массу на небольшой огонь и варить, постоянно помешивая, 8–10 минут до расплавления.","Добавить мелко нарезанную ветчину, перемешать, перелить в форму и остудить."],"tips":[],"source":"base"},{"num":22,"section":"II","section_title":"Вторые блюда и закуски","section_color":"#6b7a3f","title":"КАДИ-ЧА (баклажаны с мясом)","title_lc":"кади-ча (баклажаны с мясом)","time":"","yield":"","minutes":null,"ingredients":[{"text":"Баклажаны — 3 шт. (1 кг)","name":"Баклажаны","qty":"3 шт. (1 кг)","type":"item"},{"text":"Говядина — 300 г","name":"Говядина","qty":"300 г","type":"item"},{"text":"Болгарский перец — 2 шт. (100 г)","name":"Болгарский перец","qty":"2 шт. (100 г)","type":"item"},{"text":"Помидоры — 2 шт","name":"Помидоры","qty":"2 шт","type":"item"},{"text":"Лук репчатый — 1 шт","name":"Лук репчатый","qty":"1 шт","type":"item"},{"text":"Стручковый острый перец — 2 шт. (по желанию)","name":"Стручковый острый перец","qty":"2 шт. (по желанию)","type":"item"},{"text":"Чеснок — 6 зубчиков","name":"Чеснок","qty":"6 зубчиков","type":"item"},{"text":"Соевый соус — 2 ст. л","name":"Соевый соус","qty":"2 ст. л","type":"item"},{"text":"Масло растительное — 60–70 мл","name":"Масло растительное","qty":"60–70 мл","type":"item"},{"text":"Соль — 1 ст. л","name":"Соль","qty":"1 ст. л","type":"item"},{"text":"Молотый кориандр — 1 ч. л","name":"Молотый кориандр","qty":"1 ч. л","type":"item"},{"text":"Чёрный перец, острый молотый перец — по вкусу","name":"Чёрный перец, острый молотый перец","qty":"по вкусу","type":"item"},{"text":"Кинза — по вкусу","name":"Кинза","qty":"по вкусу","type":"item"}],"steps":["Баклажаны нарезать, посолить (1 ст. л.), оставить пустить сок, затем отжать.","Нарезать говядину, лук, помидоры, болгарский и острый перец.","Обжарить мясо и овощи на растительном масле, добавить баклажаны, соевый соус, кориандр и перец, довести до готовности.","В конце добавить измельчённый чеснок и рубленую кинзу."],"tips":[],"source":"base"},{"num":23,"section":"II","section_title":"Вторые блюда и закуски","section_color":"#6b7a3f","title":"КАБАЧКОВЫЕ ньокки","title_lc":"кабачковые ньокки","time":"","yield":"","minutes":null,"ingredients":[{"text":"Кабачок — 300–400 г","name":"Кабачок","qty":"300–400 г","type":"item"},{"text":"Мука — ~300–400 г (примерно 1:1 с кабачком, добавлять постепенно до нужной консистенции)","name":"Мука","qty":"~300–400 г (примерно 1:1 с кабачком, добавлять постепенно до нужной консистенции)","type":"item"},{"text":"Соль — 0,5 ч. л","name":"Соль","qty":"0,5 ч. л","type":"item"}],"steps":["Кабачок нарезать и пробить блендером до однородности.","Добавить соль и постепенно всыпать муку, замесить мягкое тесто.","Обвалять тесто в муке, сформировать колбаску и нарезать на небольшие кусочки (ньокки). Убрать в морозилку (или сразу отварить в кипящей подсоленной воде)."],"tips":[],"source":"base"},{"num":28,"section":"II","section_title":"Вторые блюда и закуски","section_color":"#6b7a3f","title":"КУРИНЫЕ котлеты с кабачком","title_lc":"куриные котлеты с кабачком","time":"~50 минут","yield":"","minutes":50,"ingredients":[{"text":"Куриный фарш — 1 кг","name":"Куриный фарш","qty":"1 кг","type":"item"},{"text":"Кабачок тёртый — 250 г","name":"Кабачок тёртый","qty":"250 г","type":"item"},{"text":"Лук репчатый — 200 г","name":"Лук репчатый","qty":"200 г","type":"item"},{"text":"Болгарский перец — 1 шт","name":"Болгарский перец","qty":"1 шт","type":"item"},{"text":"Манка — 2 ст. л. (в фарш)","name":"Манка","qty":"2 ст. л. (в фарш)","type":"item"},{"text":"Соль — 10 г","name":"Соль","qty":"10 г","type":"item"},{"text":"Чёрный перец — по вкусу","name":"Чёрный перец","qty":"по вкусу","type":"item"},{"type":"heading","text":"Для панировки"},{"text":"манка — 100 г","name":"манка","qty":"100 г","type":"item"},{"text":"мука — 100 г","name":"мука","qty":"100 г","type":"item"}],"steps":["Натереть кабачок на крупной тёрке, при необходимости слить лишнюю жидкость. Лук обжарить, болгарский перец мелко нарезать.","Соединить фарш, кабачок, обжаренный лук, перец, соль, чёрный перец и 2 ст. л. манки. Хорошо вымесить и оставить на 20 минут для стабилизации массы.","Сформировать котлеты, обвалять каждую в смеси муки и манки (1:1).","Обжарить на небольшом огне до румяной корочки с двух сторон.","Переложить котлеты на противень и довести до готовности в духовке при 180 °C около 15 минут."],"tips":[],"source":"base"},{"num":33,"section":"II","section_title":"Вторые блюда и закуски","section_color":"#6b7a3f","title":"ВАФЛИ из красной чечевицы с намазкой из тунца","title_lc":"вафли из красной чечевицы с намазкой из тунца","time":"","yield":"4 порции","minutes":null,"ingredients":[{"type":"heading","text":"Для вафель"},{"text":"красная чечевица — 250 г","name":"красная чечевица","qty":"250 г","type":"item"},{"text":"вода — ~100 мл","name":"вода","qty":"~100 мл","type":"item"},{"text":"яйцо — 1 шт","name":"яйцо","qty":"1 шт","type":"item"},{"text":"чеснок — 1 зубчик","name":"чеснок","qty":"1 зубчик","type":"item"},{"text":"свежая зелень (петрушка/ кинза) — небольшой пучок","name":"свежая зелень (петрушка/ кинза)","qty":"небольшой пучок","type":"item"},{"text":"соль — 1 ч. л","name":"соль","qty":"1 ч. л","type":"item"},{"text":"острый перец — 1/4 ч. л. (по желанию)","name":"острый перец","qty":"1/4 ч. л. (по желанию)","type":"item"},{"type":"heading","text":"Для намазки"},{"text":"тунец в собственном соку — 140 г (нетто)","name":"тунец в собственном соку","qty":"140 г (нетто)","type":"item"},{"text":"греческий йогурт — 100 г","name":"греческий йогурт","qty":"100 г","type":"item"},{"text":"лимон — ~50 г","name":"лимон","qty":"~50 г","type":"item"},{"text":"красный лук — 50 г","name":"красный лук","qty":"50 г","type":"item"},{"text":"свежий укроп — по вкусу","name":"свежий укроп","qty":"по вкусу","type":"item"}],"steps":["Замочить красную чечевицу, затем слить воду и пробить блендером с яйцом, 100 мл воды, чесноком, зеленью, солью и перцем до однородного теста.","Выпекать вафли в разогретой вафельнице до готовности.","Для намазки размять тунец вилкой, добавить мелко нарезанный красный лук, укроп, йогурт и сок лимона, перемешать. Выложить намазку на готовые вафли."],"tips":[],"source":"base"},{"num":34,"section":"II","section_title":"Вторые блюда и закуски","section_color":"#6b7a3f","title":"ХРУСТЯЩИЕ баклажаны в кисло-сладком соусе","title_lc":"хрустящие баклажаны в кисло-сладком соусе","time":"","yield":"","minutes":null,"ingredients":[{"text":"Баклажаны — по вкусу","name":"Баклажаны","qty":"по вкусу","type":"item"},{"text":"Кукурузный крахмал — для панировки","name":"Кукурузный крахмал","qty":"для панировки","type":"item"},{"text":"Масло — для жарки","name":"Масло","qty":"для жарки","type":"item"},{"text":"Белый и чёрный кунжут — по желанию","name":"Белый и чёрный кунжут","qty":"по желанию","type":"item"},{"type":"heading","text":"Для соуса"},{"text":"сахар — 2 ст. л","name":"сахар","qty":"2 ст. л","type":"item"},{"text":"обычный столовый уксус — 1 ст. л","name":"обычный столовый уксус","qty":"1 ст. л","type":"item"},{"text":"вода — 1 ст. л","name":"вода","qty":"1 ст. л","type":"item"},{"text":"соевый соус — немного (по вкусу)","name":"соевый соус","qty":"немного (по вкусу)","type":"item"},{"text":"соль — щепотка","name":"соль","qty":"щепотка","type":"item"}],"steps":["Баклажаны очистить от кожицы, нарезать тонкими ломтиками и промыть холодной водой. Каждый кусочек хорошо обвалять в кукурузном крахмале.","Разогреть масло и выложить баклажаны. Дать им схватиться, затем обжарить до золотистой хрустящей корочки и достать.","Для соуса смешать сахар, уксус, соевый соус, соль и воду. На сковороде оставить немного масла, влить соус и прогреть до появления мелких пузырьков.","Вернуть баклажаны в сковороду и быстро перемешать на сильном огне, чтобы каждый кусочек покрылся соусом. По желанию посыпать кунжутом."],"tips":[],"source":"base"},{"num":40,"section":"II","section_title":"Вторые блюда и закуски","section_color":"#6b7a3f","title":"ОЛАДЬИ из молодой капусты и кабачка с моцареллой","title_lc":"оладьи из молодой капусты и кабачка с моцареллой","time":"","yield":"","minutes":null,"ingredients":[{"text":"Капуста молодая — 300 г","name":"Капуста молодая","qty":"300 г","type":"item"},{"text":"Кабачок — 1 шт. (небольшой)","name":"Кабачок","qty":"1 шт. (небольшой)","type":"item"},{"text":"Моцарелла — 180 г","name":"Моцарелла","qty":"180 г","type":"item"},{"text":"Молоко — 500 мл","name":"Молоко","qty":"500 мл","type":"item"},{"text":"Яйца — 4 шт","name":"Яйца","qty":"4 шт","type":"item"},{"text":"Мука — 150–200 г","name":"Мука","qty":"150–200 г","type":"item"},{"text":"Лук репчатый — 1 шт","name":"Лук репчатый","qty":"1 шт","type":"item"},{"text":"Чеснок — 4–5 зубчиков","name":"Чеснок","qty":"4–5 зубчиков","type":"item"},{"text":"Петрушка — 1/2 пучка","name":"Петрушка","qty":"1/2 пучка","type":"item"},{"text":"Соль, перец — по вкусу","name":"Соль, перец","qty":"по вкусу","type":"item"},{"text":"Растительное масло — для жарки","name":"Растительное масло","qty":"для жарки","type":"item"}],"steps":["Мелко нашинковать молодую капусту, натереть кабачок (отжать лишний сок) и моцареллу, мелко нарезать лук, чеснок и петрушку.","Смешать овощи, сыр и зелень с яйцами, молоком, солью, перцем и мукой до однородного теста.","Обжарить оладьи на сковороде с растительным маслом с двух сторон до золотистой корочки."],"tips":[],"source":"base"},{"num":60,"section":"II","section_title":"Вторые блюда и закуски","section_color":"#6b7a3f","title":"ЗАПЕЧЁННЫЕ кабачковые оладьи в духовке","title_lc":"запеченные кабачковые оладьи в духовке","time":"~45 минут","yield":"","minutes":45,"ingredients":[{"text":"Кабачок — 600 г","name":"Кабачок","qty":"600 г","type":"item"},{"text":"Мука — 100 г","name":"Мука","qty":"100 г","type":"item"},{"text":"Яйца — 2 шт","name":"Яйца","qty":"2 шт","type":"item"},{"text":"Сыр — 50–60 г","name":"Сыр","qty":"50–60 г","type":"item"},{"text":"Масло растительное — 50 мл","name":"Масло растительное","qty":"50 мл","type":"item"},{"text":"Зелень — небольшой пучок","name":"Зелень","qty":"небольшой пучок","type":"item"},{"text":"Соль, пряности (картофельный микс / специи) — по вкусу","name":"Соль, пряности (картофельный микс / специи)","qty":"по вкусу","type":"item"}],"steps":["Натереть кабачок (при необходимости отжать лишний сок) и сыр, измельчить зелень.","Смешать кабачок, яйца, сыр, масло, зелень, соль, специи и муку до однородности.","Распределить массу по форме или противню и запекать при 180 °C около 30–35 минут. Подавать со сметаной."],"tips":[],"source":"base"},{"num":62,"section":"II","section_title":"Вторые блюда и закуски","section_color":"#6b7a3f","title":"КУРИНЫЕ стожки с начинкой «жюльен»","title_lc":"куриные стожки с начинкой «жюльен»","time":"","yield":"6 стожков","minutes":null,"ingredients":[{"type":"heading","text":"Для котлет"},{"text":"фарш куриный — 600 г","name":"фарш куриный","qty":"600 г","type":"item"},{"text":"хлеб белый — 1 ломтик","name":"хлеб белый","qty":"1 ломтик","type":"item"},{"text":"сливки 10% или молоко — 50 мл","name":"сливки 10% или молоко","qty":"50 мл","type":"item"},{"text":"молотый кориандр — 1 ч. л","name":"молотый кориандр","qty":"1 ч. л","type":"item"},{"text":"молотая паприка — 1 ч. л","name":"молотая паприка","qty":"1 ч. л","type":"item"},{"text":"соль и чёрный молотый перец — по вкусу","name":"соль и чёрный молотый перец","qty":"по вкусу","type":"item"},{"type":"heading","text":"Для начинки"},{"text":"шампиньоны — 200 г","name":"шампиньоны","qty":"200 г","type":"item"},{"text":"сыр сулугуни — 200 г","name":"сыр сулугуни","qty":"200 г","type":"item"},{"text":"лук — 1 шт. (небольшая)","name":"лук","qty":"1 шт. (небольшая)","type":"item"},{"text":"сметана (от 15%) — 50 г","name":"сметана (от 15%)","qty":"50 г","type":"item"},{"text":"соевый соус — 2 ч. л","name":"соевый соус","qty":"2 ч. л","type":"item"},{"text":"мука пшеничная — 1 ч. л","name":"мука пшеничная","qty":"1 ч. л","type":"item"},{"text":"соль и чёрный молотый перец — по вкусу","name":"соль и чёрный молотый перец","qty":"по вкусу","type":"item"}],"steps":["Размочить хлеб в сливках и отжать. Добавить к фаршу хлеб, соль и специи, тщательно перемешать и сформировать 6 плоских лепёшек (стожков) на противне.","Для начинки мелко нарезать грибы и лук, обжарить до испарения жидкости. Добавить соевый соус, муку, сметану, соль и перец, прогреть до загустения.","Выложить грибную начинку на мясные заготовки, сверху посыпать тёртым сыром сулугуни.","Запекать в разогретой до 180 °C духовке до готовности мяса и расплавления сыра (~25–30 минут)."],"tips":[],"source":"base"},{"num":64,"section":"II","section_title":"Вторые блюда и закуски","section_color":"#6b7a3f","title":"ОМЛЕТ на пару в сковороде","title_lc":"омлет на пару в сковороде","time":"15 минут","yield":"1 порция","minutes":15,"ingredients":[{"text":"Яйца — 2 шт","name":"Яйца","qty":"2 шт","type":"item"},{"text":"Молоко — по объёму яиц (~100 мл)","name":"Молоко","qty":"по объёму яиц (~100 мл)","type":"item"},{"text":"Соль — 1/3 ч. л","name":"Соль","qty":"1/3 ч. л","type":"item"},{"text":"Сливочное масло — для смазывания и подачи","name":"Сливочное масло","qty":"для смазывания и подачи","type":"item"}],"steps":["Отмерить объём яиц, добавить столько же молока (соотношение 1:1) и соль. Перемешать до однородности, не взбивая.","Вылить смесь в жаропрочную форму, смазанную маслом, сверху положить небольшой кусочек сливочного масла.","Поставить форму в сковороду с водой, накрыть крышкой и готовить на небольшом огне около 12 минут."],"tips":[],"source":"base"},{"num":67,"section":"II","section_title":"Вторые блюда и закуски","section_color":"#6b7a3f","title":"КУРИНОЕ филе в медово-чесночном соусе на сковороде","title_lc":"куриное филе в медово-чесночном соусе на сковороде","time":"~20 минут","yield":"","minutes":20,"ingredients":[{"text":"Куриное филе — 400 г","name":"Куриное филе","qty":"400 г","type":"item"},{"text":"Сливочное масло — 50 г","name":"Сливочное масло","qty":"50 г","type":"item"},{"text":"Соевый соус — 3 ст. л","name":"Соевый соус","qty":"3 ст. л","type":"item"},{"text":"Лимонный сок — 2–3 ст. л","name":"Лимонный сок","qty":"2–3 ст. л","type":"item"},{"text":"Мёд — 2 ч. л. (можно заменить сладким соусом чили)","name":"Мёд","qty":"2 ч. л. (можно заменить сладким соусом чили)","type":"item"},{"text":"Чеснок — 2–3 зубчика","name":"Чеснок","qty":"2–3 зубчика","type":"item"},{"text":"Крахмал — для панировки","name":"Крахмал","qty":"для панировки","type":"item"},{"text":"Соль, чёрный молотый перец — по вкусу","name":"Соль, чёрный молотый перец","qty":"по вкусу","type":"item"},{"text":"Растительное масло — для жарки","name":"Растительное масло","qty":"для жарки","type":"item"}],"steps":["На курином филе сделать неглубокие надрезы, натереть солью и перцем, обвалять в крахмале.","Обжарить филе на растительном масле с двух сторон до золотистого цвета.","Добавить в сковороду сливочное масло, соевый соус, лимонный сок, мёд и измельчённый чеснок, перемешать и потомить грудку в соусе ещё пару минут. Подавать с любым гарниром."],"tips":[],"source":"base"},{"num":73,"section":"II","section_title":"Вторые блюда и закуски","section_color":"#6b7a3f","title":"ХРУСТЯЩИЕ баклажаны с томатами и соусом сладкий чили","title_lc":"хрустящие баклажаны с томатами и соусом сладкий чили","time":"","yield":"","minutes":null,"ingredients":[{"text":"Баклажан — 1 шт. (~300 г)","name":"Баклажан","qty":"1 шт. (~300 г)","type":"item"},{"text":"Крахмал кукурузный — 3–4 ст. л","name":"Крахмал кукурузный","qty":"3–4 ст. л","type":"item"},{"text":"Помидоры — 1–2 шт","name":"Помидоры","qty":"1–2 шт","type":"item"},{"text":"Соус сладкий чили (Sweet Chili) — 3 ст. л","name":"Соус сладкий чили (Sweet Chili)","qty":"3 ст. л","type":"item"},{"text":"Соевый соус — 1 ст. л","name":"Соевый соус","qty":"1 ст. л","type":"item"},{"text":"Кунжутное масло — 1 ст. л","name":"Кунжутное масло","qty":"1 ст. л","type":"item"},{"text":"Масло подсолнечное рафинированное (для фритюра) — 400 мл","name":"Масло подсолнечное рафинированное (для фритюра)","qty":"400 мл","type":"item"},{"text":"Кинза — пара веточек","name":"Кинза","qty":"пара веточек","type":"item"},{"text":"Соль, острый перец чили, кунжут — по вкусу","name":"Соль, острый перец чили, кунжут","qty":"по вкусу","type":"item"}],"steps":["Поставить подсолнечное масло нагреваться. Баклажан очистить, нарезать крупными кусочками, слегка посолить и помять, чтобы выделилась вода (при необходимости ополоснуть и промокнуть салфеткой).","Обвалять баклажаны в половине крахмала, затем перед самой жаркой — во второй половине. Обжарить в горячем масле до хрустящей золотистой корочки и выложить на бумажные салфетки.","Нарезать помидоры и кинзу, смешать соус сладкий чили с соевым соусом и кунжутным маслом.","Соединить хрустящие баклажаны с томатами, зеленью и заправкой, посыпать кунжутом и острым чили."],"tips":[],"source":"base"},{"num":1,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"Яблочный рулет","title_lc":"яблочный рулет","time":"≈3 ч","yield":"6–8 порций","minutes":180,"ingredients":[{"text":"1 кг яблок","name":"1 кг яблок","qty":"","type":"item"},{"text":"3 яйца","name":"3 яйца","qty":"","type":"item"},{"text":"150 г муки","name":"150 г муки","qty":"","type":"item"},{"text":"3-5 ст. л. сахара","name":"3-5 ст. л. сахара","qty":"","type":"item"},{"text":"1/2 ч. л. разрыхлителя","name":"1/2 ч. л. разрыхлителя","qty":"","type":"item"},{"text":"100 г орехов (любых)","name":"100 г орехов (любых)","qty":"","type":"item"},{"text":"50 г горького шоколада","name":"50 г горького шоколада","qty":"","type":"item"},{"text":"1 ч. л. корицы","name":"1 ч. л. корицы","qty":"","type":"item"},{"text":"2-4 ст. л. мягкого творога / йогурта / сметаны","name":"2-4 ст. л. мягкого творога / йогурта / сметаны","qty":"","type":"item"},{"text":"1 ч. л. лимонного сока (по желанию)","name":"1 ч. л. лимонного сока (по желанию)","qty":"","type":"item"},{"text":"Для крема: 200 г творожного сыра, 200 г мягкого творога, 80 г сахарной пудры, , 1 ч. л. ванильного сахара, 1/2 ч. л. корицы","name":"Для крема: 200 г творожного сыра, 200 г мягкого творога, 80 г сахарной пудры, , 1 ч. л. ванильного сахара, 1/2 ч. л. корицы","qty":"","type":"item"},{"text":"Для глазури: 80 г шоколада, 20 г орехов, 1/2 ч. л. корицы","name":"Для глазури: 80 г шоколада, 20 г орехов, 1/2 ч. л. корицы","qty":"","type":"item"}],"steps":["Яблоки чистим от кожуры и сердцевины, нарезаем мелко, сбрызгиваем лимоном, перемешиваем. Добавляем яйца, сахар, муку, разрыхлитель и корицу, орешки и нарубленный на мелкие кусочки шоколад.","На пергамент (можно предварительно смазать маслом) переливаем смесь, выравниваем в ровный пласт и отправляем в разогретую духовку на 30 минут при 180 °C. Затем вытаскиваем и сразу горячий сворачиваем в рулет, накрываем полотенцем и оставляем остужаться.","Для крема все смешиваем до однородности, смазываем пласт и сворачиваем в рулет. Даем пропитаться пару часов.","Для глазури растопить шоколад, порубить орешки и добавить в шоколад. Если нужна мягкая глазурь, которая не будет трескаться, добавляем около 20 г молока."],"tips":[],"source":"base"},{"num":2,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"Шоколадный пирог из красной чечевицы","title_lc":"шоколадный пирог из красной чечевицы","time":"≈1,5 ч","yield":"6–8 порций","minutes":90,"ingredients":[{"text":"Красная чечевица — 150 г (сухой вес)","name":"Красная чечевица","qty":"150 г (сухой вес)","type":"item"},{"text":"Яйца — 2 шт","name":"Яйца","qty":"2 шт","type":"item"},{"text":"Какао-порошок — 50 г","name":"Какао-порошок","qty":"50 г","type":"item"},{"text":"Яблочное пюре без сахара — 100 г","name":"Яблочное пюре без сахара","qty":"100 г","type":"item"},{"text":"Финики — 50 г (без косточек)","name":"Финики","qty":"50 г (без косточек)","type":"item"},{"text":"Сода — 1/4 ч. л","name":"Сода","qty":"1/4 ч. л","type":"item"},{"text":"Соль — щепотка","name":"Соль","qty":"щепотка","type":"item"}],"steps":["Красную чечевицу хорошо промыть, залить кипятком и оставить на 1 час. Затем воду полностью слить, чечевицу отцедить.","Финики замочить в горячей воде на 10-15 минут (если финики мягкие, замачивать не нужно).","Соединить все ингредиенты и пробить блендером до однородной массы.","Переложить массу в форму.","Выпекать при 180 °C до готовности, примерно 30-35 минут."],"tips":[],"source":"base"},{"num":3,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ПП-вафли с чиа и сметаной","title_lc":"пп-вафли с чиа и сметаной","time":"15 мин","yield":"","minutes":15,"ingredients":[{"type":"heading","text":"Для вафель"},{"text":"Творог 5% — 200 г","name":"Творог 5%","qty":"200 г","type":"item"},{"text":"Яйца — 2 шт","name":"Яйца","qty":"2 шт","type":"item"},{"text":"Овсяная мука — 40 г","name":"Овсяная мука","qty":"40 г","type":"item"},{"text":"Кукурузный крахмал — 10 г","name":"Кукурузный крахмал","qty":"10 г","type":"item"},{"text":"Семена чиа — 1 ст. л","name":"Семена чиа","qty":"1 ст. л","type":"item"},{"text":"Разрыхлитель — 1 ч. л","name":"Разрыхлитель","qty":"1 ч. л","type":"item"},{"text":"Подсластитель — по вкусу","name":"Подсластитель","qty":"по вкусу","type":"item"},{"text":"Щепотка соли","name":"Щепотка соли","qty":"","type":"item"},{"text":"Ванилин — по вкусу","name":"Ванилин","qty":"по вкусу","type":"item"},{"type":"heading","text":"Для подачи"},{"text":"Сметана 10-15% — 2 ст. л","name":"Сметана 10-15%","qty":"2 ст. л","type":"item"},{"text":"Свежие ягоды — по желанию","name":"Свежие ягоды","qty":"по желанию","type":"item"},{"text":"Семена чиа — для украшения","name":"Семена чиа","qty":"для украшения","type":"item"}],"steps":["Творог соедините с яйцами и подсластителем, взбейте до однородности.","Добавьте овсяную муку, кукурузный крахмал, семена чиа, разрыхлитель, ванилин и соль.","Тщательно перемешайте до получения густого теста.","Разогрейте вафельницу и слегка смажьте её каплей масла.","Выложите тесто и выпекайте вафли 3-5 минут до золотистой корочки.","Подавайте тёплыми со сметаной, ягодами и семенами чиа."],"tips":[],"source":"base"},{"num":4,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"Ржаные вафли","title_lc":"ржаные вафли","time":"20 мин","yield":"4–5 вафель","minutes":20,"ingredients":[{"text":"Ржаная мука — 150 г","name":"Ржаная мука","qty":"150 г","type":"item"},{"text":"Ряженка или кефир — 150 мл","name":"Ряженка или кефир","qty":"150 мл","type":"item"},{"text":"Оливковое масло — 1 ст. л","name":"Оливковое масло","qty":"1 ст. л","type":"item"},{"text":"Сода — 1/2 ч. л","name":"Сода","qty":"1/2 ч. л","type":"item"},{"text":"Соль — 1/2 ч. л","name":"Соль","qty":"1/2 ч. л","type":"item"},{"text":"Мёд — 1 ч. л. (по желанию)","name":"Мёд","qty":"1 ч. л. (по желанию)","type":"item"},{"text":"Мак, кориандр или другие семена — для посыпки","name":"Мак, кориандр или другие семена","qty":"для посыпки","type":"item"}],"steps":["В ряженку или кефир добавить соль, соду и оливковое масло. Если хочется лёгкой сладковатой нотки, добавить мёд.","Всыпать ржаную муку и замесить тесто. Оно получится вязким и липким.","Выпекать в вафельнице небольшими порциями."],"tips":[],"source":"base"},{"num":5,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"Творожная запеканка (ПП)","title_lc":"творожная запеканка (пп)","time":"40 мин","yield":"1 порция","minutes":40,"ingredients":[{"text":"Творог 5% — 150 г","name":"Творог 5%","qty":"150 г","type":"item"},{"text":"Яйцо — 1 шт","name":"Яйцо","qty":"1 шт","type":"item"},{"text":"Греческий йогурт — 50 г","name":"Греческий йогурт","qty":"50 г","type":"item"},{"text":"Кукурузный крахмал — 15 г","name":"Кукурузный крахмал","qty":"15 г","type":"item"},{"text":"Сахар — 7 г","name":"Сахар","qty":"7 г","type":"item"},{"text":"Ягоды — около 60 г","name":"Ягоды","qty":"около 60 г","type":"item"},{"text":"Сода — 1/8 ч. л","name":"Сода","qty":"1/8 ч. л","type":"item"},{"text":"Соль, ванилин — по вкусу","name":"Соль, ванилин","qty":"по вкусу","type":"item"}],"steps":["Всё, кроме ягод, пробить до однородной массы.","Разлить по контейнерам, сверху добавить ягоды.","Выпекать при 180 °C около 40 минут."],"tips":[],"source":"base"},{"num":6,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"Идеальные венские вафли","title_lc":"идеальные венские вафли","time":"30 мин","yield":"8–10 вафель","minutes":30,"ingredients":[{"text":"Яйца — 3 шт","name":"Яйца","qty":"3 шт","type":"item"},{"text":"Сливочное масло — 120 г","name":"Сливочное масло","qty":"120 г","type":"item"},{"text":"Молоко (2,5%) — 250 мл","name":"Молоко (2,5%)","qty":"250 мл","type":"item"},{"text":"Сахар — 80 г","name":"Сахар","qty":"80 г","type":"item"},{"text":"Ванильный сахар — 1 ч. л","name":"Ванильный сахар","qty":"1 ч. л","type":"item"},{"text":"Соль — 1/3 ч. л","name":"Соль","qty":"1/3 ч. л","type":"item"},{"text":"Мука пшеничная — 200 г","name":"Мука пшеничная","qty":"200 г","type":"item"},{"text":"Крахмал картофельный — 50 г","name":"Крахмал картофельный","qty":"50 г","type":"item"},{"text":"Разрыхлитель теста — 10 г","name":"Разрыхлитель теста","qty":"10 г","type":"item"}],"steps":["Масло растопить, молоко подогреть до теплого состояния.","Муку смешать с разрыхлителем, крахмалом и просеять.","Взбить венчиком яйца, соль, сахар, ванильный сахар до посветления.","Влить масло и молоко, перемешать.","Всыпать мучную смесь, быстро замесить однородное тесто.","Выпекать в вафельнице."],"tips":[],"source":"base"},{"num":7,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"Пирог с яблоками и тыквой (без замеса и раскатки)","title_lc":"пирог с яблоками и тыквой (без замеса и раскатки)","time":"≈1 ч 10 мин","yield":"8 порций","minutes":70,"ingredients":[{"text":"Мука — 260 г","name":"Мука","qty":"260 г","type":"item"},{"text":"Разрыхлитель — 2 ч. л","name":"Разрыхлитель","qty":"2 ч. л","type":"item"},{"text":"Масло сливочное — 180 г","name":"Масло сливочное","qty":"180 г","type":"item"},{"text":"Сахар — 100 г","name":"Сахар","qty":"100 г","type":"item"},{"text":"Соль — по вкусу","name":"Соль","qty":"по вкусу","type":"item"},{"text":"Яблоки — 3 шт. средних (примерно 300-360 г)","name":"Яблоки","qty":"3 шт. средних (примерно 300-360 г)","type":"item"},{"text":"Тыква — примерно 300-360 г","name":"Тыква","qty":"примерно 300-360 г","type":"item"},{"text":"Корица — по вкусу","name":"Корица","qty":"по вкусу","type":"item"},{"text":"Творог — 400 г","name":"Творог","qty":"400 г","type":"item"},{"text":"Яйцо — 1 шт","name":"Яйцо","qty":"1 шт","type":"item"},{"text":"Сахар — 75 г","name":"Сахар","qty":"75 г","type":"item"},{"text":"Ванилин — по вкусу","name":"Ванилин","qty":"по вкусу","type":"item"}],"steps":["Выпекать в разогретой духовке при 190-200 °C примерно 1 час 10 минут, ориентируясь на свою духовку.","Полностью остудить."],"tips":[],"source":"base"},{"num":8,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"Брауни из кабачков","title_lc":"брауни из кабачков","time":"","yield":"","minutes":null,"ingredients":[{"text":"Кабачок (очищенный) — 350 г (примерно один средний)","name":"Кабачок (очищенный)","qty":"350 г (примерно один средний)","type":"item"},{"text":"Яйца — 2 шт","name":"Яйца","qty":"2 шт","type":"item"},{"text":"Растительное масло (рафинированное) — 60 мл (4 ст. л.)","name":"Растительное масло (рафинированное)","qty":"60 мл (4 ст. л.)","type":"item"},{"text":"Мука пшеничная — 130 г (около 1 стакана)","name":"Мука пшеничная","qty":"130 г (около 1 стакана)","type":"item"},{"text":"Какао-порошок (хорошего качества) — 50 г (примерно 4- 5 ст. л. с горкой)","name":"Какао-порошок (хорошего качества)","qty":"50 г (примерно 4- 5 ст. л. с горкой)","type":"item"},{"text":"Сахар — 150 г (можно скорректировать по вкусу)","name":"Сахар","qty":"150 г (можно скорректировать по вкусу)","type":"item"},{"text":"Разрыхлитель — 1 ч. л","name":"Разрыхлитель","qty":"1 ч. л","type":"item"},{"text":"Соль — 1/4 ч. л. (обязательно, она раскрывает вкус шоколада)","name":"Соль","qty":"1/4 ч. л. (обязательно, она раскрывает вкус шоколада)","type":"item"},{"text":"Темный шоколад (по желанию) — 50 г (порубить на кусочки в тесто)","name":"Темный шоколад (по желанию)","qty":"50 г (порубить на кусочки в тесто)","type":"item"}],"steps":["Подготовка кабачковой матрицы: Натрите кабачок на мелкой терке. Самый важный секрет: руками отожмите из него лишний сок, но без фанатизма — масса должна остаться влажной, но не плавать в воде. Если кабачок старый, предварительно очистите его от кожуры и семечек.","Активация жидкой фазы: В отдельной глубокой миске слегка взбейте яйца с сахаром и солью с помощью венчика до растворения крупинок. Влейте растительное масло и перемешайте.","Синтез сухой смеси: В другой емкости соедините муку, какао-порошок и разрыхлитель. Желательно просеять их через сито, чтобы не было комочков какао.","Объединение компонентов: Добавьте натертый кабачок в яичную смесь. Затем постепенно всыпьте сухие ингредиенты и тщательно перемешайте лопаткой. Тесто получится довольно густым. На этом этапе можно вмешать кусочки рубленого шоколада.","Термическая обработка: Разогрейте духовку до 180°C. Форму для выпечки (лучше квадратную, примерно 20х20 см) застелите пергаментом или смажьте кусочком масла. Выложите тесто и разровняйте поверхность.","Контроль готовности: Выпекайте ровно 25–30 минут. Главное правило любого брауни — не пересушить его. Зубочистка, воткнутая в центр, должна выходить с небольшим количеством влажных крошек, но не в жидком тесте."],"tips":[],"source":"base"},{"num":9,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ЯБЛОЧНОЕ пп-суфле","title_lc":"яблочное пп-суфле","time":"~35 минут","yield":"","minutes":35,"ingredients":[{"text":"Яблоки — 2 шт. (лучше брать кислые или кисло-сладкие)","name":"Яблоки","qty":"2 шт. (лучше брать кислые или кисло-сладкие)","type":"item"},{"text":"Яйца — 2 шт","name":"Яйца","qty":"2 шт","type":"item"},{"text":"Мягкий творог — 100 г","name":"Мягкий творог","qty":"100 г","type":"item"}],"steps":["Все ингредиенты взбить в блендере до однородной массы.","Вылить массу в форму для запекания.","Выпекать в духовке при 180 °C около 30 минут до готовности."],"tips":[],"source":"base"},{"num":11,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ЗЕФИР (без уваривания пюре)","title_lc":"зефир (без уваривания пюре)","time":"","yield":"","minutes":null,"ingredients":[{"text":"Вода — 80 г","name":"Вода","qty":"80 г","type":"item"},{"text":"Сахар — 220 г + 50 г","name":"Сахар","qty":"220 г + 50 г","type":"item"},{"text":"Агар-агар (сила 900) — 8 г","name":"Агар-агар (сила 900)","qty":"8 г","type":"item"},{"text":"Фруктовое/ягодное пюре — 200 г","name":"Фруктовое/ягодное пюре","qty":"200 г","type":"item"},{"text":"Глюкозный сироп (или сахар) — 50 г","name":"Глюкозный сироп (или сахар)","qty":"50 г","type":"item"},{"text":"Яичный белок — 60 г","name":"Яичный белок","qty":"60 г","type":"item"},{"text":"Лимонная кислота — 2 г","name":"Лимонная кислота","qty":"2 г","type":"item"},{"text":"Соль — 1 г","name":"Соль","qty":"1 г","type":"item"}],"steps":[],"tips":[],"source":"base"},{"num":12,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ТВОРОЖНЫЙ пирог на песочной основе","title_lc":"творожный пирог на песочной основе","time":"","yield":"","minutes":null,"ingredients":[{"type":"heading","text":"Для теста"},{"text":"сливочное масло (растопленное) — 120 мл","name":"сливочное масло (растопленное)","qty":"120 мл","type":"item"},{"text":"яйца — 2 шт","name":"яйца","qty":"2 шт","type":"item"},{"text":"сахар — 160 г","name":"сахар","qty":"160 г","type":"item"},{"text":"разрыхлитель — 10 г","name":"разрыхлитель","qty":"10 г","type":"item"},{"text":"ванилин — 5 г","name":"ванилин","qty":"5 г","type":"item"},{"text":"мука — 360 г","name":"мука","qty":"360 г","type":"item"},{"type":"heading","text":"Для начинки"},{"text":"творог — 1 кг","name":"творог","qty":"1 кг","type":"item"},{"text":"сахар — 150 г","name":"сахар","qty":"150 г","type":"item"},{"text":"сметана (любой жирности) — 100 г","name":"сметана (любой жирности)","qty":"100 г","type":"item"},{"text":"сливочное масло (комнатной температуры) — 100 г","name":"сливочное масло (комнатной температуры)","qty":"100 г","type":"item"},{"text":"яйца — 4 шт","name":"яйца","qty":"4 шт","type":"item"},{"text":"картофельный крахмал — 35 г","name":"картофельный крахмал","qty":"35 г","type":"item"},{"text":"ванилин — 5 г","name":"ванилин","qty":"5 г","type":"item"}],"steps":["Для теста смешать растопленное масло и яйца. Добавить сахар, разрыхлитель, ванилин и муку. Замесить мягкое тесто, которое не липнет к рукам, и убрать в сторону.","Для начинки соединить творог, сахар, сметану, мягкое масло, яйца, крахмал и ванилин. Взбить венчиком 3–4 минуты до однородности.","Распределить тесто по противню или круглой форме, сформировав бортики. Вылить сверху начинку.","Отправить в духовку при 170 °C."],"tips":[],"source":"base"},{"num":13,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ТЫКВЕННЫЕ вафли","title_lc":"тыквенные вафли","time":"~15–20 минут","yield":"","minutes":20,"ingredients":[{"text":"Тыквенное пюре — 150 г","name":"Тыквенное пюре","qty":"150 г","type":"item"},{"text":"Сливочное масло — 60 г","name":"Сливочное масло","qty":"60 г","type":"item"},{"text":"Сахар — 40 г","name":"Сахар","qty":"40 г","type":"item"},{"text":"Яйцо — 1 шт","name":"Яйцо","qty":"1 шт","type":"item"},{"text":"Молоко — 150 мл","name":"Молоко","qty":"150 мл","type":"item"},{"text":"Мука — 150–180 г (добавлять постепенно, ориентируясь на влажность пюре)","name":"Мука","qty":"150–180 г (добавлять постепенно, ориентируясь на влажность пюре)","type":"item"},{"text":"Разрыхлитель — 10 г","name":"Разрыхлитель","qty":"10 г","type":"item"},{"text":"Соль — щепотка","name":"Соль","qty":"щепотка","type":"item"},{"text":"Пряности (пряничный микс / корица) — по вкусу","name":"Пряности (пряничный микс / корица)","qty":"по вкусу","type":"item"}],"steps":["Смешать тыквенное пюре, сливочное масло, сахар, яйцо, молоко, соль, разрыхлитель и пряности.","Постепенно всыпать муку и замесить тесто.","Выпекать в разогретой вафельнице 7–10 минут."],"tips":[],"source":"base"},{"num":19,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ЯБЛОЧНЫЕ оладушки с корицей","title_lc":"яблочные оладушки с корицей","time":"","yield":"8–10 оладий","minutes":null,"ingredients":[{"text":"Очищенные яблоки — 250 г (2 крупных)","name":"Очищенные яблоки","qty":"250 г (2 крупных)","type":"item"},{"text":"Греческий йогурт или кефир — 100 г","name":"Греческий йогурт или кефир","qty":"100 г","type":"item"},{"text":"Яйцо — 1 шт","name":"Яйцо","qty":"1 шт","type":"item"},{"text":"Мука пшеничная — 90 г","name":"Мука пшеничная","qty":"90 г","type":"item"},{"text":"Сахар — 1–2 ст. л","name":"Сахар","qty":"1–2 ст. л","type":"item"},{"text":"Разрыхлитель — 1/2 ч. л","name":"Разрыхлитель","qty":"1/2 ч. л","type":"item"},{"text":"Корица молотая — 1/4 ч. л","name":"Корица молотая","qty":"1/4 ч. л","type":"item"},{"text":"Соль — 1/4 ч. л","name":"Соль","qty":"1/4 ч. л","type":"item"},{"text":"Топлёное масло — для жарки","name":"Топлёное масло","qty":"для жарки","type":"item"}],"steps":["Натереть яблоки на тёрке (если они очень сочные — обязательно отжать лишний сок).","Смешать яблоки с йогуртом, яйцом, сахаром, солью, корицей, разрыхлителем и мукой до однородного теста.","Жарить оладьи на сковороде с топлёным маслом на небольшом огне под крышкой с двух сторон."],"tips":[],"source":"base"},{"num":20,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ОВСЯНЫЕ сочни с творогом","title_lc":"овсяные сочни с творогом","time":"","yield":"","minutes":null,"ingredients":[{"type":"heading","text":"Для теста"},{"text":"измельчённые овсяные хлопья — 230 г","name":"измельчённые овсяные хлопья","qty":"230 г","type":"item"},{"text":"мука — 170 г","name":"мука","qty":"170 г","type":"item"},{"text":"сливочное масло (растопленное) — 130 г","name":"сливочное масло (растопленное)","qty":"130 г","type":"item"},{"text":"желток — 1 шт","name":"желток","qty":"1 шт","type":"item"},{"text":"сахар — 20 г","name":"сахар","qty":"20 г","type":"item"},{"text":"сметана — 1 ст. л","name":"сметана","qty":"1 ст. л","type":"item"},{"text":"разрыхлитель — 1 ч. л","name":"разрыхлитель","qty":"1 ч. л","type":"item"},{"text":"соль — щепотка","name":"соль","qty":"щепотка","type":"item"},{"type":"heading","text":"Для начинки"},{"text":"творог — 400 г","name":"творог","qty":"400 г","type":"item"},{"text":"яйцо — 1 шт","name":"яйцо","qty":"1 шт","type":"item"},{"text":"сахар — 20 г (или по вкусу)","name":"сахар","qty":"20 г (или по вкусу)","type":"item"},{"text":"крахмал — 2 ст. л","name":"крахмал","qty":"2 ст. л","type":"item"},{"text":"ванилин — щепотка","name":"ванилин","qty":"щепотка","type":"item"},{"type":"heading","text":"Для смазывания и подачи"},{"text":"белок — 1 шт","name":"белок","qty":"1 шт","type":"item"},{"text":"сахарная пудра — для посыпки","name":"сахарная пудра","qty":"для посыпки","type":"item"}],"steps":["Смешать все ингредиенты для теста и замесить мягкое эластичное тесто.","Отдельно соединить все компоненты для начинки до однородности.","Раскатать тесто, вырезать кружки, выложить на одну половину творожную начинку и накрыть второй половиной (не защипывая края).","Смазать сочни белком и выпекать в духовке до румяности."],"tips":[],"source":"base"},{"num":21,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ТОРТ на сковороде (без миксера и духовки)","title_lc":"торт на сковороде (без миксера и духовки)","time":"ночь (8–10 часов)","yield":"","minutes":600,"ingredients":[{"type":"heading","text":"Для коржей"},{"text":"жирная сметана — 200 г","name":"жирная сметана","qty":"200 г","type":"item"},{"text":"сахар — 200 г","name":"сахар","qty":"200 г","type":"item"},{"text":"мука — 380 г","name":"мука","qty":"380 г","type":"item"},{"text":"разрыхлитель — 1 ч. л","name":"разрыхлитель","qty":"1 ч. л","type":"item"},{"type":"heading","text":"Для крема"},{"text":"жирная сметана — 500 г","name":"жирная сметана","qty":"500 г","type":"item"},{"text":"сахарная пудра — 150 г","name":"сахарная пудра","qty":"150 г","type":"item"}],"steps":["Смешать сметану, сахар, муку и разрыхлитель, замесить мягкое тесто. Разделить на части и раскатать тонкие коржи.","Обжарить каждый корж на сухой сковороде с двух сторон до готовности.","Для крема смешать жирную сметану с сахарной пудрой.","Собрать торт, промазывая коржи кремом, и убрать на ночь в холодильник для пропитки."],"tips":[],"source":"base"},{"num":24,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ЯБЛОЧНЫЕ вафли на сметане","title_lc":"яблочные вафли на сметане","time":"","yield":"","minutes":null,"ingredients":[{"text":"Яблоки — 2–3 шт","name":"Яблоки","qty":"2–3 шт","type":"item"},{"text":"Сметана (или греческий йогурт) — 400 г","name":"Сметана (или греческий йогурт)","qty":"400 г","type":"item"},{"text":"Яйца — 2 шт","name":"Яйца","qty":"2 шт","type":"item"},{"text":"Мука (можно 50/50 с рисовой) — 160 г","name":"Мука (можно 50/50 с рисовой)","qty":"160 г","type":"item"},{"text":"Мёд — 1 ст. л","name":"Мёд","qty":"1 ст. л","type":"item"},{"text":"Разрыхлитель — 1 ч. л","name":"Разрыхлитель","qty":"1 ч. л","type":"item"}],"steps":["Яблоки нарезать мелкими кубиками или натереть на крупной тёрке.","Смешать яйца, сметану, мёд, муку и разрыхлитель до однородности, добавить яблоки и перемешать.","Выпекать в разогретой вафельнице до готовности."],"tips":[],"source":"base"},{"num":25,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ГАЛЕТА с грушей и сыром БРИ","title_lc":"галета с грушей и сыром бри","time":"~1 час 15 минут (с учётом охлаждения теста)","yield":"","minutes":75,"ingredients":[{"type":"heading","text":"Для теста"},{"text":"творог (от 5%) — 200 г","name":"творог (от 5%)","qty":"200 г","type":"item"},{"text":"мука пшеничная — 180 г (+ 20 г для раскатки)","name":"мука пшеничная","qty":"180 г (+ 20 г для раскатки)","type":"item"},{"text":"сливочное масло — 50 г","name":"сливочное масло","qty":"50 г","type":"item"},{"text":"яйцо — 1 шт","name":"яйцо","qty":"1 шт","type":"item"},{"text":"сахар — 2 ст. л","name":"сахар","qty":"2 ст. л","type":"item"},{"text":"разрыхлитель — 1/2 ч. л","name":"разрыхлитель","qty":"1/2 ч. л","type":"item"},{"text":"соль — щепотка","name":"соль","qty":"щепотка","type":"item"},{"type":"heading","text":"Для начинки и подачи"},{"text":"сыр бри — по вкусу","name":"сыр бри","qty":"по вкусу","type":"item"},{"text":"груши — 2 шт","name":"груши","qty":"2 шт","type":"item"},{"text":"грецкие орехи — по вкусу","name":"грецкие орехи","qty":"по вкусу","type":"item"},{"text":"мёд — по вкусу","name":"мёд","qty":"по вкусу","type":"item"},{"text":"желток и миндальные лепестки — для смазывания и посыпки","name":"желток и миндальные лепестки","qty":"для смазывания и посыпки","type":"item"}],"steps":["В чаше измельчителя смешать до однородности яйцо, творог, масло, соль и сахар. Всыпать муку с разрыхлителем, быстро замесить мягкое тесто и убрать в холодильник на 30 минут.","Раскатать тесто в круглый пласт, выложить ломтики груши и сыра.","Завернуть края, смазать их желтком и посыпать миндальными лепестками.","Выпекать при 180 °C 25–30 минут до золотистого цвета. Тёплую галету полить мёдом и посыпать грецкими орехами."],"tips":[],"source":"base"},{"num":26,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ЯБЛОЧНО-ТВОРОЖНЫЕ ПП-ВАФЛИ","title_lc":"яблочно-творожные пп-вафли","time":"","yield":"3 большие вафли","minutes":null,"ingredients":[{"text":"Мягкий творог (0–2%) — 120 г","name":"Мягкий творог (0–2%)","qty":"120 г","type":"item"},{"text":"Яблоко — 100 г","name":"Яблоко","qty":"100 г","type":"item"},{"text":"Яйцо — 1 шт","name":"Яйцо","qty":"1 шт","type":"item"},{"text":"Пшеничная мука — 30 г","name":"Пшеничная мука","qty":"30 г","type":"item"},{"text":"Кукурузный крахмал — 10 г","name":"Кукурузный крахмал","qty":"10 г","type":"item"},{"text":"Разрыхлитель — 1/2 ч. л","name":"Разрыхлитель","qty":"1/2 ч. л","type":"item"},{"text":"Корица — 1/2–1 ч. л","name":"Корица","qty":"1/2–1 ч. л","type":"item"},{"text":"Подсластитель — по вкусу","name":"Подсластитель","qty":"по вкусу","type":"item"},{"text":"Соль — щепотка","name":"Соль","qty":"щепотка","type":"item"}],"steps":["Натереть яблоко на тёрке, смешать со всеми остальными ингредиентами до однородного теста.","Выпекать в хорошо разогретой вафельнице 5–7 минут.","Выложить готовые вафли на решётку (не друг на друга), чтобы они оставались хрустящими."],"tips":[],"source":"base"},{"num":27,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"БЫСТРАЯ шарлотка на белках («ноль калорий»)","title_lc":"быстрая шарлотка на белках («ноль калорий»)","time":"15 минут","yield":"","minutes":15,"ingredients":[{"text":"Яичные белки — 3 шт","name":"Яичные белки","qty":"3 шт","type":"item"},{"text":"Яблоко (сорт Голден) — 1 шт","name":"Яблоко (сорт Голден)","qty":"1 шт","type":"item"},{"text":"Кукурузный крахмал — 1 ч. л","name":"Кукурузный крахмал","qty":"1 ч. л","type":"item"},{"text":"Сахарозаменитель — по вкусу","name":"Сахарозаменитель","qty":"по вкусу","type":"item"}],"steps":["Взбить белки с сахарозаменителем и кукурузным крахмалом до пышной пены.","Выложить нарезанное яблоко в форму и залить взбитыми белками.","Выпекать 10 минут при 160 °C."],"tips":[],"source":"base"},{"num":30,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"КАБАЧКОВЫЕ вафли с сыром","title_lc":"кабачковые вафли с сыром","time":"","yield":"6 вафель","minutes":null,"ingredients":[{"text":"Небольшой кабачок — 1 шт. (350 г в натёртом виде до отжатия)","name":"Небольшой кабачок","qty":"1 шт. (350 г в натёртом виде до отжатия)","type":"item"},{"text":"Яйца — 2 шт","name":"Яйца","qty":"2 шт","type":"item"},{"text":"Сыр — 50 г","name":"Сыр","qty":"50 г","type":"item"},{"text":"Мука рисовая — 150 г (можно меньше, если хотите более мягкие вафли)","name":"Мука рисовая","qty":"150 г (можно меньше, если хотите более мягкие вафли)","type":"item"},{"text":"Сметана или греческий йогурт — 2 ст. л","name":"Сметана или греческий йогурт","qty":"2 ст. л","type":"item"},{"text":"Соль — 1/2 ч. л","name":"Соль","qty":"1/2 ч. л","type":"item"},{"text":"Сушёный базилик — 1/2 ч. л","name":"Сушёный базилик","qty":"1/2 ч. л","type":"item"},{"text":"Чеснок сушёный — 1/2 ч. л","name":"Чеснок сушёный","qty":"1/2 ч. л","type":"item"}],"steps":["Кабачок натереть на тёрке, отжать лишнюю жидкость. Сыр натереть.","Смешать кабачок, яйца, сыр, сметану, рисовую муку, соль, базилик и сушёный чеснок до однородности.","Выпекать в разогретой вафельнице до румяной корочки."],"tips":[],"source":"base"},{"num":31,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"КОНФЕТЫ / эскимо из кешью и кокоса в шоколаде","title_lc":"конфеты / эскимо из кешью и кокоса в шоколаде","time":"","yield":"","minutes":null,"ingredients":[{"text":"Кешью — 100 г","name":"Кешью","qty":"100 г","type":"item"},{"text":"Финики — 20 г (вес без косточек)","name":"Финики","qty":"20 г (вес без косточек)","type":"item"},{"text":"Кокосовое молоко — 125 г","name":"Кокосовое молоко","qty":"125 г","type":"item"},{"text":"Горький шоколад — 100 г","name":"Горький шоколад","qty":"100 г","type":"item"}],"steps":["Кешью залить горячей водой на 15 минут, затем воду слить. Финики залить горячей водой на 10 минут, слить воду и удалить косточки.","Поместить кешью, финики и кокосовое молоко в чашу блендера и взбить до гладкой однородной кремовой консистенции.","Разлить массу по небольшим силиконовым формочкам и убрать в морозильную камеру до полного замораживания.","Растопить тёмный шоколад на водяной бане или короткими импульсами в микроволновке, покрыть им замороженные заготовки и дать глазури застыть."],"tips":[],"source":"base"},{"num":32,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ТВОРОЖНЫЕ панкейки с голубикой","title_lc":"творожные панкейки с голубикой","time":"","yield":"10–12 панкейков","minutes":null,"ingredients":[{"text":"Творог мягкий — 150 г","name":"Творог мягкий","qty":"150 г","type":"item"},{"text":"Яйца — 2 шт","name":"Яйца","qty":"2 шт","type":"item"},{"text":"Греческий йогурт — 100 г","name":"Греческий йогурт","qty":"100 г","type":"item"},{"text":"Мука пшеничная — 90–100 г","name":"Мука пшеничная","qty":"90–100 г","type":"item"},{"text":"Разрыхлитель — 1 ч. л","name":"Разрыхлитель","qty":"1 ч. л","type":"item"},{"text":"Ванильный сахар — 1 ч. л","name":"Ванильный сахар","qty":"1 ч. л","type":"item"},{"text":"Соль — 1/4 ч. л","name":"Соль","qty":"1/4 ч. л","type":"item"},{"text":"Сахар или сахарозаменитель — по вкусу","name":"Сахар или сахарозаменитель","qty":"по вкусу","type":"item"},{"text":"Ягоды голубики — по вкусу","name":"Ягоды голубики","qty":"по вкусу","type":"item"}],"steps":["Растереть венчиком все ингредиенты (кроме ягод) до однородного теста, как на оладьи.","В конце всыпать голубику и аккуратно перемешать.","Выпекать на сковороде с двух сторон до золотистого цвета. Подавать с йогуртом, мёдом и ягодами."],"tips":[],"source":"base"},{"num":35,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ВАФЛИ из кабачка","title_lc":"вафли из кабачка","time":"","yield":"","minutes":null,"ingredients":[{"text":"Кабачок — 1 шт. (~180 г)","name":"Кабачок","qty":"1 шт. (~180 г)","type":"item"},{"text":"Яйца — 2 шт","name":"Яйца","qty":"2 шт","type":"item"},{"text":"Мука пшеничная — 120 г","name":"Мука пшеничная","qty":"120 г","type":"item"},{"text":"Сметана или греческий йогурт — 1 ст. л","name":"Сметана или греческий йогурт","qty":"1 ст. л","type":"item"},{"text":"Разрыхлитель — 1/2 ч. л","name":"Разрыхлитель","qty":"1/2 ч. л","type":"item"},{"text":"Соль, чёрный молотый перец — по вкусу","name":"Соль, чёрный молотый перец","qty":"по вкусу","type":"item"}],"steps":["Натереть кабачок на тёрке (отжать лишний сок), смешать со всеми остальными ингредиентами до однородного теста.","Выпекать в разогретой вафельнице до золотистого цвета (первые 3 минуты вафельницу не открывать, чтобы вафли схватились).","Подавать со сметаной, рукколой и красной рыбой."],"tips":["Совет. Лучше испечь пробную вафлю и при необходимости добавить в тесто ещё немного муки"],"source":"base"},{"num":36,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ШОКОЛАДНЫЕ кексы из кабачка","title_lc":"шоколадные кексы из кабачка","time":"~30 минут","yield":"","minutes":30,"ingredients":[{"text":"Кабачок — 300 г","name":"Кабачок","qty":"300 г","type":"item"},{"text":"Мука — 150 г","name":"Мука","qty":"150 г","type":"item"},{"text":"Сахар — 80 г","name":"Сахар","qty":"80 г","type":"item"},{"text":"Шоколад — 80 г (+ 30–40 г для посыпки)","name":"Шоколад","qty":"80 г (+ 30–40 г для посыпки)","type":"item"},{"text":"Какао — 20 г","name":"Какао","qty":"20 г","type":"item"},{"text":"Яйцо — 1 шт","name":"Яйцо","qty":"1 шт","type":"item"},{"text":"Растительное масло — 1 ст. л","name":"Растительное масло","qty":"1 ст. л","type":"item"},{"text":"Разрыхлитель — 10 г","name":"Разрыхлитель","qty":"10 г","type":"item"}],"steps":["Кабачок очистить от кожуры и натереть на тёрке.","Добавить к кабачку все ингредиенты и перемешать. В конце вмешать измельчённый шоколад (80 г).","Разложить тесто по формочкам, заполняя их наполовину, и посыпать оставшимся шоколадом (30–40 г).","Выпекать в разогретой до 180 °C духовке 20 минут."],"tips":[],"source":"base"},{"num":38,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"СЛАДКИЕ кабачковые оладьи с лимонной цедрой","title_lc":"сладкие кабачковые оладьи с лимонной цедрой","time":"","yield":"","minutes":null,"ingredients":[{"text":"Кабачок — 200 г","name":"Кабачок","qty":"200 г","type":"item"},{"text":"Мука — 150 г","name":"Мука","qty":"150 г","type":"item"},{"text":"Сахар — 2 ст. л","name":"Сахар","qty":"2 ст. л","type":"item"},{"text":"Яйцо — 1 шт","name":"Яйцо","qty":"1 шт","type":"item"},{"text":"Растительное масло — 1 ст. л","name":"Растительное масло","qty":"1 ст. л","type":"item"},{"text":"Разрыхлитель — 1 ч. л","name":"Разрыхлитель","qty":"1 ч. л","type":"item"},{"text":"Цедра лимона — по вкусу","name":"Цедра лимона","qty":"по вкусу","type":"item"},{"text":"Пряности (десертный микс / корица или ваниль) — 1/2 ч. л","name":"Пряности (десертный микс / корица или ваниль)","qty":"1/2 ч. л","type":"item"}],"steps":["Натереть кабачок, смешать с яйцом, сахаром, маслом, цедрой лимона, пряностями, мукой и разрыхлителем до однородного теста.","Выкладывать ложкой на хорошо разогретую и смазанную маслом сковороду, обжаривать по паре минут с каждой стороны до румяности."],"tips":[],"source":"base"},{"num":39,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"КАБАЧКОВЫЕ блинчики с двумя начинками","title_lc":"кабачковые блинчики с двумя начинками","time":"","yield":"","minutes":null,"ingredients":[{"type":"heading","text":"Для блинов"},{"text":"кабачок — 500 г","name":"кабачок","qty":"500 г","type":"item"},{"text":"молоко — 500 мл","name":"молоко","qty":"500 мл","type":"item"},{"text":"яйца — 4 шт","name":"яйца","qty":"4 шт","type":"item"},{"text":"мука — 150 г","name":"мука","qty":"150 г","type":"item"},{"text":"укроп — 70 г","name":"укроп","qty":"70 г","type":"item"},{"text":"соль — 3/4 ч. л","name":"соль","qty":"3/4 ч. л","type":"item"},{"text":"паприка — 3/4 ч. л","name":"паприка","qty":"3/4 ч. л","type":"item"},{"text":"сушёный чеснок и чёрный перец — по вкусу","name":"сушёный чеснок и чёрный перец","qty":"по вкусу","type":"item"},{"text":"растительное масло — для жарки","name":"растительное масло","qty":"для жарки","type":"item"},{"type":"heading","text":"Начинка №1 (мясная)"},{"text":"фарш — 500 г","name":"фарш","qty":"500 г","type":"item"},{"text":"зелёный лук — 150 г","name":"зелёный лук","qty":"150 г","type":"item"},{"text":"петрушка — 50 г","name":"петрушка","qty":"50 г","type":"item"},{"text":"сметана — 100 г","name":"сметана","qty":"100 г","type":"item"},{"text":"соль, куркума, паприка, чёрный перец, сухой чеснок — по вкусу","name":"соль, куркума, паприка, чёрный перец, сухой чеснок","qty":"по вкусу","type":"item"},{"type":"heading","text":"Начинка №2 (творожная)"},{"text":"творог 5% — 500 г","name":"творог 5%","qty":"500 г","type":"item"},{"text":"твёрдый сыр — 100 г","name":"твёрдый сыр","qty":"100 г","type":"item"},{"text":"укроп — 30 г","name":"укроп","qty":"30 г","type":"item"},{"text":"чеснок — 2 зубчика","name":"чеснок","qty":"2 зубчика","type":"item"},{"text":"соль и перец — по вкусу","name":"соль и перец","qty":"по вкусу","type":"item"}],"steps":["Для теста натереть кабачок на мелкой тёрке, смешать с яйцами, молоком, измельчённым укропом и специями. Всыпать муку и перемешать до однородности (для более тонких блинов можно слегка пробить погружным блендером).","Жарить блинчики на разогретой, слегка смазанной маслом сковороде по 1–2 минуты с каждой стороны.","Для мясной начинки протушить фарш со специями, пробить блендером, добавить мелко нарезанный зелёный лук, петрушку и сметану, перемешать.","Для творожной начинки смешать творог, тёртый сыр, измельчённый укроп, чеснок, соль и перец.","Нафаршировать блинчики выбранной начинкой."],"tips":["Совет. Готовые фаршированные блинчики можно хранить в морозилке до 2 месяцев (разогревать на сковороде или в микроволновке"],"source":"base"},{"num":41,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"КОЛЛАГЕНОВАЯ яблочная пастила","title_lc":"коллагеновая яблочная пастила","time":"~45 минут + ночь на стабилизацию","yield":"","minutes":45,"ingredients":[{"text":"Яблоки — 5 шт","name":"Яблоки","qty":"5 шт","type":"item"},{"text":"Желатин быстрорастворимый — 20 г","name":"Желатин быстрорастворимый","qty":"20 г","type":"item"},{"text":"Вода — 100 мл","name":"Вода","qty":"100 мл","type":"item"}],"steps":["Яблоки очистить, нарезать кусочками, влить воду и тушить на медленном огне, постоянно помешивая, 20– 25 минут до мягкости.","Пробить яблоки блендером в пюре, всыпать быстрорастворимый желатин и сразу начать взбивать миксером на высоких оборотах 20 минут (или дольше, в зависимости от мощности миксера). Масса должна стать воздушной, плотной и не стекать с венчика.","Форму застелить пищевой плёнкой, выложить массу, сверху накрыть плёнкой в контакт и убрать в холодильник на ночь. Утром снять плёнку и нарезать на кусочки."],"tips":[],"source":"base"},{"num":42,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"МОРКОВНО-ОВСЯНОЕ печенье с бананом и изюмом","title_lc":"морковно-овсяное печенье с бананом и изюмом","time":"","yield":"","minutes":null,"ingredients":[{"text":"Овсяные хлопья — 120 г","name":"Овсяные хлопья","qty":"120 г","type":"item"},{"text":"Морковь — 1 большая","name":"Морковь","qty":"1 большая","type":"item"},{"text":"Банан — 1 шт","name":"Банан","qty":"1 шт","type":"item"},{"text":"Яйцо — 1 шт","name":"Яйцо","qty":"1 шт","type":"item"},{"text":"Изюм — 40 г","name":"Изюм","qty":"40 г","type":"item"},{"text":"Корица — по вкусу","name":"Корица","qty":"по вкусу","type":"item"}],"steps":["Размять банан вилкой, натереть морковь на мелкой тёрке, смешать с яйцом, овсяными хлопьями, промытым изюмом и корицей.","Сформировать печенье и выложить на противень с пергаментом.","Выпекать при 180 °C около 15–20 минут до румяности."],"tips":[],"source":"base"},{"num":43,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ПП банановые панкейки (из 3 ингредиентов)","title_lc":"пп банановые панкейки (из 3 ингредиентов)","time":"","yield":"","minutes":null,"ingredients":[{"text":"Банан — 2 шт","name":"Банан","qty":"2 шт","type":"item"},{"text":"Яйца — 2 шт","name":"Яйца","qty":"2 шт","type":"item"},{"text":"Овсяные хлопья — 80 г","name":"Овсяные хлопья","qty":"80 г","type":"item"},{"text":"Корица — по вкусу","name":"Корица","qty":"по вкусу","type":"item"}],"steps":["Пробить бананы, яйца, овсяные хлопья и корицу блендером до однородного теста.","Выпекать панкейки на разогретой сковороде с двух сторон до золотистого цвета."],"tips":[],"source":"base"},{"num":47,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ТВОРОЖНЫЕ галеты для заморозки","title_lc":"творожные галеты для заморозки","time":"","yield":"2 галеты (4 порции)","minutes":null,"ingredients":[{"type":"heading","text":"Для теста"},{"text":"творог однородный (от 5%) — 200 г","name":"творог однородный (от 5%)","qty":"200 г","type":"item"},{"text":"мука пшеничная — 200 г (+ 20 г для раскатки)","name":"мука пшеничная","qty":"200 г (+ 20 г для раскатки)","type":"item"},{"text":"холодное сливочное масло — 50 г","name":"холодное сливочное масло","qty":"50 г","type":"item"},{"text":"яйцо — 1 шт","name":"яйцо","qty":"1 шт","type":"item"},{"text":"соль — 1/2 ч. л","name":"соль","qty":"1/2 ч. л","type":"item"},{"text":"разрыхлитель — 1/2 ч. л","name":"разрыхлитель","qty":"1/2 ч. л","type":"item"},{"type":"heading","text":"Для начинки"},{"text":"творог однородный (от 5%) — 100 г","name":"творог однородный (от 5%)","qty":"100 г","type":"item"},{"text":"яйцо — 1 шт","name":"яйцо","qty":"1 шт","type":"item"},{"text":"крахмал кукурузный или картофельный — 1 ч. л. (без горки)","name":"крахмал кукурузный или картофельный","qty":"1 ч. л. (без горки)","type":"item"},{"text":"соль — 1/4 ч. л. (для сладкого варианта добавить 30 г сахара или сахарозаменителя)","name":"соль","qty":"1/4 ч. л. (для сладкого варианта добавить 30 г сахара или сахарозаменителя)","type":"item"}],"steps":["Смешать холодное масло, творог, яйцо, соль, муку и разрыхлитель, замесить тесто.","Раскатать в лепёшки диаметром 15 см, выложить творожную начинку и завернуть края.","Выпекать при 180 °C до золотистого цвета или заморозить заготовки на подносе для дальнейшего использования."],"tips":[],"source":"base"},{"num":49,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"КЕКСЫ на одном яйце с голубикой","title_lc":"кексы на одном яйце с голубикой","time":"~40 минут","yield":"","minutes":40,"ingredients":[{"text":"Мука — 250 г","name":"Мука","qty":"250 г","type":"item"},{"text":"Молоко — 150 мл","name":"Молоко","qty":"150 мл","type":"item"},{"text":"Масло растительное — 100 мл","name":"Масло растительное","qty":"100 мл","type":"item"},{"text":"Сахар — 100 г","name":"Сахар","qty":"100 г","type":"item"},{"text":"Яйцо — 1 шт","name":"Яйцо","qty":"1 шт","type":"item"},{"text":"Разрыхлитель — 10 г","name":"Разрыхлитель","qty":"10 г","type":"item"},{"text":"Голубика и пряности (десертный микс / ваниль) — по вкусу","name":"Голубика и пряности (десертный микс / ваниль)","qty":"по вкусу","type":"item"}],"steps":["Смешать яйцо, сахар, молоко и растительное масло. Добавить просеянную муку, разрыхлитель и пряности, перемешать до однородности.","Вмешать ягоды голубики и разложить тесто по формочкам.","Выпекать в разогретой до 180 °C духовке 30–35 минут."],"tips":[],"source":"base"},{"num":51,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ТВОРОЖНЫЙ пирог с абрикосами","title_lc":"творожный пирог с абрикосами","time":"~1 час","yield":"","minutes":60,"ingredients":[{"text":"Творог (однородный, от 9%) — 200 г","name":"Творог (однородный, от 9%)","qty":"200 г","type":"item"},{"text":"Мука пшеничная — 200 г","name":"Мука пшеничная","qty":"200 г","type":"item"},{"text":"Сахар — 150 г","name":"Сахар","qty":"150 г","type":"item"},{"text":"Сливочное масло — 100 г","name":"Сливочное масло","qty":"100 г","type":"item"},{"text":"Яйца — 3 шт","name":"Яйца","qty":"3 шт","type":"item"},{"text":"Ванильный сахар — 1 ч. л","name":"Ванильный сахар","qty":"1 ч. л","type":"item"},{"text":"Разрыхлитель теста — 10 г","name":"Разрыхлитель теста","qty":"10 г","type":"item"},{"text":"Соль — щепотка","name":"Соль","qty":"щепотка","type":"item"},{"text":"Абрикосы свежие — 6–8 шт","name":"Абрикосы свежие","qty":"6–8 шт","type":"item"}],"steps":["Разогреть духовку до 175 °C. Если творог зернистый, заранее протереть его через сито или пробить блендером.","Взбить яйца с сахаром, ванильным сахаром и солью до пышной пены. Добавить растопленное масло и творог, взбить до однородности.","Всыпать просеянную с разрыхлителем муку и лопаткой быстро замесить мягкое тесто по консистенции как густая сметана (долго не вымешивать).","Выложить тесто в застеленную пергаментом форму, разровнять, сверху разложить ломтики абрикосов.","Выпекать при 175 °C около 40–45 минут, проверяя готовность деревянной палочкой."],"tips":["Совет. Форма — 22 см"],"source":"base"},{"num":53,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ПП-ГАЛЕТА с творогом, клубникой и абрикосами","title_lc":"пп-галета с творогом, клубникой и абрикосами","time":"","yield":"","minutes":null,"ingredients":[{"type":"heading","text":"Для основы"},{"text":"творог 5% — 180 г","name":"творог 5%","qty":"180 г","type":"item"},{"text":"рисовая или пшеничная мука — 70 г","name":"рисовая или пшеничная мука","qty":"70 г","type":"item"},{"text":"яйцо — 1 шт","name":"яйцо","qty":"1 шт","type":"item"},{"text":"стевия — 5–10 г","name":"стевия","qty":"5–10 г","type":"item"},{"text":"разрыхлитель — 1/3 ч. л","name":"разрыхлитель","qty":"1/3 ч. л","type":"item"},{"text":"ванилин — по вкусу","name":"ванилин","qty":"по вкусу","type":"item"},{"type":"heading","text":"Для начинки"},{"text":"мягкий творог (0,1%) — 85 г","name":"мягкий творог (0,1%)","qty":"85 г","type":"item"},{"text":"йогурт — 1 ст. л","name":"йогурт","qty":"1 ст. л","type":"item"},{"text":"стевия — 5 г","name":"стевия","qty":"5 г","type":"item"},{"text":"клубника и абрикосы — ~150 г","name":"клубника и абрикосы","qty":"~150 г","type":"item"}],"steps":["Смешать творог, яйцо, муку, стевию и разрыхлитель до получения мягкого теста.","Раскатать основу в круг, выложить смесь мягкого творога, йогурта и стевии, сверху разложить нарезанные ягоды и абрикосы. Завернуть края.","Выпекать при 180 °C до золотистого цвета."],"tips":[],"source":"base"},{"num":54,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ТВОРОЖНАЯ запеканка с ягодами","title_lc":"творожная запеканка с ягодами","time":"~1 час","yield":"","minutes":60,"ingredients":[{"text":"Творог 9% — 750 г","name":"Творог 9%","qty":"750 г","type":"item"},{"text":"Сметана (20–25%) — 120 г","name":"Сметана (20–25%)","qty":"120 г","type":"item"},{"text":"Сахар — 100 г","name":"Сахар","qty":"100 г","type":"item"},{"text":"Яйца (1С) — 3 шт","name":"Яйца (1С)","qty":"3 шт","type":"item"},{"text":"Кукурузный крахмал — 30 г","name":"Кукурузный крахмал","qty":"30 г","type":"item"},{"text":"Ванильный сахар — 1 ч. л","name":"Ванильный сахар","qty":"1 ч. л","type":"item"},{"text":"Соль — щепотка","name":"Соль","qty":"щепотка","type":"item"},{"text":"Ягоды (малина, вишня и др.) — 100 г","name":"Ягоды (малина, вишня и др.)","qty":"100 г","type":"item"}],"steps":["Соединить творог, сметану, сахар, соль, ванильный сахар, яйца и кукурузный крахмал, пробить блендером до однородности.","Переложить массу в форму, сверху распределить ягоды.","Выпекать при 180 °C около 50 минут."],"tips":["Совет. Форма — 16×23 см"],"source":"base"},{"num":56,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"УНИВЕРСАЛЬНОЕ кабачковое тесто без глютена (для вафель, оладий, блинов)","title_lc":"универсальное кабачковое тесто без глютена (для вафель, оладий, блинов)","time":"","yield":"","minutes":null,"ingredients":[{"text":"Кабачок — 300–350 г (1 небольшой)","name":"Кабачок","qty":"300–350 г (1 небольшой)","type":"item"},{"text":"Кокосовое молоко — 180–200 мл","name":"Кокосовое молоко","qty":"180–200 мл","type":"item"},{"text":"Яйца — 2 шт","name":"Яйца","qty":"2 шт","type":"item"},{"text":"Овсяная безглютеновая мука — 50 г","name":"Овсяная безглютеновая мука","qty":"50 г","type":"item"},{"text":"Рисовая мука — 30 г","name":"Рисовая мука","qty":"30 г","type":"item"},{"text":"Соль — 1/2 ч. л","name":"Соль","qty":"1/2 ч. л","type":"item"},{"text":"Чесночный порошок, чёрный перец, сушёный укроп или зелень — по желанию","name":"Чесночный порошок, чёрный перец, сушёный укроп или зелень","qty":"по желанию","type":"item"}],"steps":["Натереть кабачок на мелкой тёрке (если очень сочный — слегка отжать лишний сок).","Смешать кабачок с кокосовым молоком, яйцами, обоими видами муки, солью и специями.","Выпекать в вафельнице либо жарить на сковороде как оладьи, блинчики или пласт для рулета (регулируя густоту количеством муки)."],"tips":[],"source":"base"},{"num":57,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ТВОРОЖНО-БАНАНОВЫЕ панкейки","title_lc":"творожно-банановые панкейки","time":"","yield":"10–12 панкейков","minutes":null,"ingredients":[{"text":"Творог пастообразный (от 5%) — 200 г","name":"Творог пастообразный (от 5%)","qty":"200 г","type":"item"},{"text":"Банан спелый — 2 шт","name":"Банан спелый","qty":"2 шт","type":"item"},{"text":"Яйца — 2 шт","name":"Яйца","qty":"2 шт","type":"item"},{"text":"Греческий йогурт — 100 г","name":"Греческий йогурт","qty":"100 г","type":"item"},{"text":"Мука пшеничная — 100–150 г (в зависимости от влажности творога и муки)","name":"Мука пшеничная","qty":"100–150 г (в зависимости от влажности творога и муки)","type":"item"},{"text":"Ванильный сахар — 1 ч. л","name":"Ванильный сахар","qty":"1 ч. л","type":"item"},{"text":"Разрыхлитель — 1 ч. л","name":"Разрыхлитель","qty":"1 ч. л","type":"item"},{"text":"Соль — 1/4 ч. л","name":"Соль","qty":"1/4 ч. л","type":"item"}],"steps":["Размять бананы вилкой и растереть со всеми остальными ингредиентами до однородного теста (как на оладьи).","Выпекать на разогретой сковороде с двух сторон до золотистого цвета. Подавать с йогуртом, мёдом и свежими ягодами."],"tips":[],"source":"base"},{"num":58,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ВАФЛИ из сырой свёклы и яблока (без глютена)","title_lc":"вафли из сырой свеклы и яблока (без глютена)","time":"","yield":"","minutes":null,"ingredients":[{"text":"Яблоко — 150 г","name":"Яблоко","qty":"150 г","type":"item"},{"text":"Свёкла сырая — 60 г","name":"Свёкла сырая","qty":"60 г","type":"item"},{"text":"Кокосовое молоко — 85 мл","name":"Кокосовое молоко","qty":"85 мл","type":"item"},{"text":"Яйца — 2 небольших","name":"Яйца","qty":"2 небольших","type":"item"},{"text":"Мука гречневая — 40 г","name":"Мука гречневая","qty":"40 г","type":"item"},{"text":"Мука нутовая — 30 г (или безглютеновая универсальная — 40 г)","name":"Мука нутовая","qty":"30 г (или безглютеновая универсальная — 40 г)","type":"item"},{"text":"Соль — щепотка","name":"Соль","qty":"щепотка","type":"item"},{"text":"Корица — 1/2 ч. л. (по желанию)","name":"Корица","qty":"1/2 ч. л. (по желанию)","type":"item"},{"text":"Ваниль — по вкусу","name":"Ваниль","qty":"по вкусу","type":"item"}],"steps":["Натереть на мелкой тёрке сырую свёклу и яблоко.","Добавить соль, кокосовое молоко, яйца, корицу и ваниль, всё перемешать.","Всыпать оба вида муки и перемешать до густоты теста как на оладьи.","Выпекать в разогретой вафельнице 5–7 минут до готовности."],"tips":["Совет. Вафли получаются несладкими; для сладости можно добавить замоченные и перебитые в пюре финики"],"source":"base"},{"num":59,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"БЕЗДРОЖЖЕВЫЕ кексы А-ЛЯ панеттоне","title_lc":"бездрожжевые кексы а-ля панеттоне","time":"","yield":"12 кексов","minutes":null,"ingredients":[{"text":"Мука — 290 г","name":"Мука","qty":"290 г","type":"item"},{"text":"Кефир — 110 г","name":"Кефир","qty":"110 г","type":"item"},{"text":"Сахар — 110 г","name":"Сахар","qty":"110 г","type":"item"},{"text":"Растительное масло — 90 г","name":"Растительное масло","qty":"90 г","type":"item"},{"text":"Яйца (1С) — 3 шт","name":"Яйца (1С)","qty":"3 шт","type":"item"},{"text":"Сухофрукты — 60 г","name":"Сухофрукты","qty":"60 г","type":"item"},{"text":"Горький шоколад — 50 г","name":"Горький шоколад","qty":"50 г","type":"item"},{"text":"Разрыхлитель — 10 г","name":"Разрыхлитель","qty":"10 г","type":"item"},{"text":"Сода — 5 г","name":"Сода","qty":"5 г","type":"item"},{"text":"Ванильный сахар — 1 ч. л","name":"Ванильный сахар","qty":"1 ч. л","type":"item"},{"text":"Соль — щепотка","name":"Соль","qty":"щепотка","type":"item"},{"text":"Цедра апельсина и сок 1/2 апельсина — по вкусу","name":"Цедра апельсина и сок 1/2 апельсина","qty":"по вкусу","type":"item"},{"text":"Орехи, сахарная пудра — для посыпки","name":"Орехи, сахарная пудра","qty":"для посыпки","type":"item"}],"steps":["Взбить яйца с солью, сахаром и ванильным сахаром, влить растительное масло, кефир и апельсиновый сок, добавить цедру.","Всыпать просеянную муку, соду и разрыхлитель, перемешать. Вмешать сухофрукты и кусочки шоколада.","Разложить тесто по формочкам, посыпать орехами и выпекать при 180 °C до сухой зубочистки. Готовые кексы посыпать сахарной пудрой."],"tips":[],"source":"base"},{"num":63,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ПЫШНЫЙ бисквит на горячем молоке","title_lc":"пышный бисквит на горячем молоке","time":"","yield":"","minutes":null,"ingredients":[{"text":"Яйца — 300 г (6 шт.)","name":"Яйца","qty":"300 г (6 шт.)","type":"item"},{"text":"Мука — 260 г","name":"Мука","qty":"260 г","type":"item"},{"text":"Сахар — 180 г","name":"Сахар","qty":"180 г","type":"item"},{"text":"Молоко кипячёное горячее — 150 г","name":"Молоко кипячёное горячее","qty":"150 г","type":"item"},{"text":"Растительное масло — 40 г","name":"Растительное масло","qty":"40 г","type":"item"},{"text":"Разрыхлитель — 10 г","name":"Разрыхлитель","qty":"10 г","type":"item"},{"text":"Соль — щепотка","name":"Соль","qty":"щепотка","type":"item"},{"text":"Ванилин или ванильный экстракт — по желанию","name":"Ванилин или ванильный экстракт","qty":"по желанию","type":"item"}],"steps":["Взбить яйца со щепоткой соли пару минут, затем постепенно всыпать сахар и ванилин и взбивать 10–15 минут до значительного увеличения объёма и посветления массы.","Всыпать половину просеянной с разрыхлителем муки, аккуратно перемешать лопаткой или на минимальных оборотах миксера.","Влить горячее молоко, смешанное с растительным маслом, затем всыпать оставшуюся муку и быстро объединить до однородности.","Перелить тесто в форму и выпекать при 170–180 °C до сухой шпажки."],"tips":["Совет. Форма — диаметр 18–20 см, высота 10 см"],"source":"base"},{"num":65,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ЗЕЛЁНЫЕ вафли из шпината на кокосовом молоке","title_lc":"зеленые вафли из шпината на кокосовом молоке","time":"","yield":"","minutes":null,"ingredients":[{"text":"Шпинат — 100 г","name":"Шпинат","qty":"100 г","type":"item"},{"text":"Яйца — 2 шт","name":"Яйца","qty":"2 шт","type":"item"},{"text":"Рисовая цельнозерновая мука — 60–80 г","name":"Рисовая цельнозерновая мука","qty":"60–80 г","type":"item"},{"text":"Кокосовое молоко — 50–70 мл","name":"Кокосовое молоко","qty":"50–70 мл","type":"item"},{"text":"Соль, перец — щепотка","name":"Соль, перец","qty":"щепотка","type":"item"}],"steps":["Смешать шпинат, яйца, кокосовое молоко, соль и перец в блендере до однородности.","Всыпать рисовую муку и перемешать (тесто должно получиться как густая сметана).","Выпекать в вафельнице 4–6 минут до румяности."],"tips":[],"source":"base"},{"num":66,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ШПИНАТНЫЕ вафли с сыром и йогуртом","title_lc":"шпинатные вафли с сыром и йогуртом","time":"","yield":"8–10 вафель","minutes":null,"ingredients":[{"text":"Греческий густой йогурт (или кефир) — 150 г","name":"Греческий густой йогурт (или кефир)","qty":"150 г","type":"item"},{"text":"Мука пшеничная (можно пополам с цельнозерновой) — 120–130 г","name":"Мука пшеничная (можно пополам с цельнозерновой)","qty":"120–130 г","type":"item"},{"text":"Шпинат свежий — 100 г","name":"Шпинат свежий","qty":"100 г","type":"item"},{"text":"Сыр тёртый — 30 г","name":"Сыр тёртый","qty":"30 г","type":"item"},{"text":"Яйца — 2 шт","name":"Яйца","qty":"2 шт","type":"item"},{"text":"Разрыхлитель теста — 1 ч. л","name":"Разрыхлитель теста","qty":"1 ч. л","type":"item"},{"text":"Соль — 1/2 ч. л","name":"Соль","qty":"1/2 ч. л","type":"item"}],"steps":["Смешать в чаше блендера все ингредиенты до однородной массы.","Выпекать в разогретой вафельнице по 3–4 минуты до готовности."],"tips":[],"source":"base"},{"num":68,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"БАНАНОВЫЙ десерт с рикоттой на водяной бане","title_lc":"банановый десерт с рикоттой на водяной бане","time":"~40 минут + охлаждение","yield":"2–3 порции","minutes":40,"ingredients":[{"text":"Рикотта — 200 г","name":"Рикотта","qty":"200 г","type":"item"},{"text":"Спелый банан — 150 г","name":"Спелый банан","qty":"150 г","type":"item"},{"text":"Яйца — 2 шт","name":"Яйца","qty":"2 шт","type":"item"}],"steps":["Разогреть духовку до 170 °C.","Соединить банан, рикотту и яйца в чаше блендера (или взбить миксером) до полностью однородной, гладкой массы.","Разлить массу по керамическим формочкам (креманкам).","Установить формочки в жаропрочную ёмкость и налить туда горячую воду так, чтобы она доходила примерно до половины высоты формочек.","Выпекать 25–30 минут при 170 °C.","Достать формочки из водяной бани, остудить при комнатной температуре, затем при необходимости охладить в холодильнике для более стабильной текстуры."],"tips":[],"source":"base"},{"num":69,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ТВОРОЖНЫЙ десерт / запеканка с семенами чиа","title_lc":"творожный десерт / запеканка с семенами чиа","time":"","yield":"","minutes":null,"ingredients":[{"text":"Творог пастообразный — 360 г (2 пачки по 180 г)","name":"Творог пастообразный","qty":"360 г (2 пачки по 180 г)","type":"item"},{"text":"Семена чиа — 4 ст. л","name":"Семена чиа","qty":"4 ст. л","type":"item"},{"text":"Яйцо — 1 шт","name":"Яйцо","qty":"1 шт","type":"item"},{"text":"Подсластитель — по вкусу (1 ст. л.)","name":"Подсластитель","qty":"по вкусу (1 ст. л.)","type":"item"},{"text":"Ванилин, соль — по вкусу","name":"Ванилин, соль","qty":"по вкусу","type":"item"}],"steps":["Смешать пастообразный творог, яйцо, подсластитель, ванилин, соль и семена чиа до однородности, оставить на 15–20 минут для набухания семян.","Разложить по формочкам и запечь в духовке при 180 °C около 25–30 минут (либо подавать как охлаждённый чиа-пудинг без выпечки)."],"tips":[],"source":"base"},{"num":70,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ПИРОГ со сливами на сметане","title_lc":"пирог со сливами на сметане","time":"~50 минут","yield":"","minutes":50,"ingredients":[{"text":"Мука — 230 г","name":"Мука","qty":"230 г","type":"item"},{"text":"Сливочное масло — 100 г","name":"Сливочное масло","qty":"100 г","type":"item"},{"text":"Сметана — 100 г","name":"Сметана","qty":"100 г","type":"item"},{"text":"Сахар — 80 г (+ для посыпки)","name":"Сахар","qty":"80 г (+ для посыпки)","type":"item"},{"text":"Яйца — 2 шт","name":"Яйца","qty":"2 шт","type":"item"},{"text":"Разрыхлитель — 1 пакетик (10 г)","name":"Разрыхлитель","qty":"1 пакетик (10 г)","type":"item"},{"text":"Слива — 5–6 шт","name":"Слива","qty":"5–6 шт","type":"item"},{"text":"Пряности (пряничный микс / корица) — щепотка (+ для посыпки)","name":"Пряности (пряничный микс / корица)","qty":"щепотка (+ для посыпки)","type":"item"}],"steps":["Смешать сливочное масло, сметану, яйца, сахар, муку, разрыхлитель и щепотку пряностей до однородного теста.","Вмешать в тесто нарезанную сливу и выложить массу в смазанную маслом форму.","Сверху присыпать смесью сахара и пряностей, запекать 40 минут при 180–200 °C."],"tips":[],"source":"base"},{"num":71,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"ЦЕЛЬНОЗЕРНОВЫЕ яблочные вафли с творогом","title_lc":"цельнозерновые яблочные вафли с творогом","time":"~15 минут","yield":"","minutes":15,"ingredients":[{"text":"Яблоки — 2 шт","name":"Яблоки","qty":"2 шт","type":"item"},{"text":"Мягкий творог — 125 г","name":"Мягкий творог","qty":"125 г","type":"item"},{"text":"Яйцо — 1 шт","name":"Яйцо","qty":"1 шт","type":"item"},{"text":"Мука цельнозерновая пшеничная — 5 ст. л","name":"Мука цельнозерновая пшеничная","qty":"5 ст. л","type":"item"},{"text":"Корица — по вкусу","name":"Корица","qty":"по вкусу","type":"item"},{"text":"Жареные персики и фисташки — для подачи (по желанию)","name":"Жареные персики и фисташки","qty":"для подачи (по желанию)","type":"item"}],"steps":["Натереть яблоки, смешать их с мягким творогом, яйцом, корицей и цельнозерновой мукой.","Выпекать в разогретой вафельнице 5–7 минут. Подавать с жареными персиками и фисташками."],"tips":[],"source":"base"},{"num":72,"section":"III","section_title":"Десерты и выпечка","section_color":"#b07a2a","title":"КАБАЧКОВЫЕ вафли на сливочном масле","title_lc":"кабачковые вафли на сливочном масле","time":"","yield":"","minutes":null,"ingredients":[{"text":"Кабачок — 700 г","name":"Кабачок","qty":"700 г","type":"item"},{"text":"Мука — 140 г","name":"Мука","qty":"140 г","type":"item"},{"text":"Сливочное масло (растопленное) — 50 г","name":"Сливочное масло (растопленное)","qty":"50 г","type":"item"},{"text":"Яйцо (1С) — 1 шт","name":"Яйцо (1С)","qty":"1 шт","type":"item"},{"text":"Соль — 12 г","name":"Соль","qty":"12 г","type":"item"},{"text":"Сода — щепотка","name":"Сода","qty":"щепотка","type":"item"},{"text":"Зелень, специи — по желанию","name":"Зелень, специи","qty":"по желанию","type":"item"}],"steps":["Натереть кабачок (отжать лишний сок), смешать с яйцом, растопленным сливочным маслом, солью, содой, зеленью, специями и мукой.","Выпекать в разогретой вафельнице до готовности."],"tips":["Совет. Если готовить как оладьи на сковороде: убрать сливочное масло, уменьшить количество муки на 40 г (взять 100 г) и добавить чуть меньше соли"],"source":"base"},{"num":45,"section":"IV","section_title":"Напитки и смузи","section_color":"#3f7f7a","title":"ОВОЩНОЙ витаминный сок (смузи)","title_lc":"овощной витаминный сок (смузи)","time":"","yield":"","minutes":null,"ingredients":[{"text":"Томат — по вкусу","name":"Томат","qty":"по вкусу","type":"item"},{"text":"Огурец — по вкусу","name":"Огурец","qty":"по вкусу","type":"item"},{"text":"Кабачок — по вкусу","name":"Кабачок","qty":"по вкусу","type":"item"},{"text":"Сельдерей — по вкусу","name":"Сельдерей","qty":"по вкусу","type":"item"},{"text":"Морковь — по вкусу","name":"Морковь","qty":"по вкусу","type":"item"}],"steps":["Пропустить овощи через соковыжималку или измельчить в блендере до однородности."],"tips":[],"source":"base"},{"num":48,"section":"IV","section_title":"Напитки и смузи","section_color":"#3f7f7a","title":"ЗЕЛЁНЫЙ смузи с брокколи и шпинатом","title_lc":"зеленый смузи с брокколи и шпинатом","time":"","yield":"","minutes":null,"ingredients":[{"text":"Вода — 400 мл","name":"Вода","qty":"400 мл","type":"item"},{"text":"Брокколи — 3–4 соцветия","name":"Брокколи","qty":"3–4 соцветия","type":"item"},{"text":"Яблоко — 1 шт","name":"Яблоко","qty":"1 шт","type":"item"},{"text":"Банан — 1 шт","name":"Банан","qty":"1 шт","type":"item"},{"text":"Шпинат — горсть","name":"Шпинат","qty":"горсть","type":"item"},{"text":"Семечки тыквенные — 2 ст. л","name":"Семечки тыквенные","qty":"2 ст. л","type":"item"}],"steps":["Брокколи разобрать на соцветия, яблоко и банан нарезать.","Сложить все ингредиенты в блендер, залить водой и пробить до однородной консистенции."],"tips":[],"source":"base"},{"num":52,"section":"IV","section_title":"Напитки и смузи","section_color":"#3f7f7a","title":"СМУЗИ для очистки лимфы и поддержки гормонов","title_lc":"смузи для очистки лимфы и поддержки гормонов","time":"","yield":"","minutes":null,"ingredients":[{"text":"Петрушка — пучок","name":"Петрушка","qty":"пучок","type":"item"},{"text":"Огурец — 1 шт","name":"Огурец","qty":"1 шт","type":"item"},{"text":"Семена льна — 2 ст. л","name":"Семена льна","qty":"2 ст. л","type":"item"},{"text":"Клюква — горсть","name":"Клюква","qty":"горсть","type":"item"},{"text":"Лимон — 2 дольки","name":"Лимон","qty":"2 дольки","type":"item"},{"text":"Вода — ~50 мл (для регулировки густоты)","name":"Вода","qty":"~50 мл (для регулировки густоты)","type":"item"}],"steps":["Семена льна замочить на ночь.","Утром пробить их в блендере вместе с петрушкой, огурцом, клюквой, лимоном и водой до однородности."],"tips":[],"source":"base"},{"num":55,"section":"IV","section_title":"Напитки и смузи","section_color":"#3f7f7a","title":"ДЕТОКС-СОК с морковью и апельсином","title_lc":"детокс-сок с морковью и апельсином","time":"","yield":"","minutes":null,"ingredients":[{"text":"Морковь — 40%","name":"Морковь","qty":"40%","type":"item"},{"text":"Огурец — 30%","name":"Огурец","qty":"30%","type":"item"},{"text":"Апельсин — 25%","name":"Апельсин","qty":"25%","type":"item"},{"text":"Кинза — 5% (небольшой пучок)","name":"Кинза","qty":"5% (небольшой пучок)","type":"item"},{"text":"Куркума — щепотка","name":"Куркума","qty":"щепотка","type":"item"}],"steps":["Пропустить морковь, огурец, очищенный апельсин и кинзу через соковыжималку (или взбить в блендере с водой и процедить), добавить щепотку куркумы и перемешать."],"tips":["Совет. Пить сразу после приготовления по 200–300 мл 1–2 раза в день"],"source":"base"},{"num":10,"section":"V","section_title":"Соусы, пасты и заготовки","section_color":"#7a4f6d","title":"ФЕРМЕНТИРОВАННЫЕ овощи","title_lc":"ферментированные овощи","time":"4–5 дней на ферментацию","yield":"","minutes":7200,"ingredients":[{"text":"Овощи (морковь, белокочанная капуста, цветная капуста, свёкла, корень сельдерея) — 700 г","name":"Овощи (морковь, белокочанная капуста, цветная капуста, свёкла, корень сельдерея)","qty":"700 г","type":"item"},{"text":"Вода комнатной температуры (фильтрованная) — 700 мл","name":"Вода комнатной температуры (фильтрованная)","qty":"700 мл","type":"item"},{"text":"Соль — 1,5 ч. л","name":"Соль","qty":"1,5 ч. л","type":"item"}],"steps":["Овощи крупно нарезать, не мельчить.","Растворить соль в воде.","Сложить овощи в банку и залить рассолом так, чтобы он полностью их покрывал.","Оставить при комнатной температуре на 2–3 дня. Ежедневно протыкать овощи палочкой до дна, чтобы выпустить газ.","Когда появится лёгкая кислинка, убрать банку в холодильник ещё на пару дней дозревать."],"tips":[],"source":"base"},{"num":29,"section":"V","section_title":"Соусы, пасты и заготовки","section_color":"#7a4f6d","title":"ГРУШЕВЫЙ конфитюр с имбирём и лимоном","title_lc":"грушевый конфитюр с имбирем и лимоном","time":"~1 час 15 минут","yield":"","minutes":75,"ingredients":[{"text":"Спелые плотные груши — 1,5 кг","name":"Спелые плотные груши","qty":"1,5 кг","type":"item"},{"text":"Сахар — 700 г","name":"Сахар","qty":"700 г","type":"item"},{"text":"Лимон — 1 крупный","name":"Лимон","qty":"1 крупный","type":"item"},{"text":"Свежий имбирь — 25–30 г","name":"Свежий имбирь","qty":"25–30 г","type":"item"},{"text":"Ванильный сахар — 10 г","name":"Ванильный сахар","qty":"10 г","type":"item"},{"text":"Вода — 80 мл","name":"Вода","qty":"80 мл","type":"item"}],"steps":["Груши вымыть, очистить от сердцевины и нарезать небольшими кубиками (кожицу у нежных груш можно оставить).","С лимона снять цедру мелкой тёркой и выжать сок. Имбирь очистить и натереть на самой мелкой тёрке.","Сложить груши в кастрюлю с толстым дном, добавить лимонный сок, воду и сахар. Оставить на 30–40 минут, чтобы груши пустили сок.","Поставить на небольшой огонь, довести до кипения и варить 15 минут, периодически снимая пенку.","Добавить имбирь, лимонную цедру и ванильный сахар. Примерно треть груш слегка размять или пробить блендером для густоты.","Варить ещё 15–20 минут, регулярно помешивая, затем разлить по банкам."],"tips":[],"source":"base"},{"num":37,"section":"V","section_title":"Соусы, пасты и заготовки","section_color":"#7a4f6d","title":"МЕДОВАЯ паста с куркумой и имбирём («золотая паста»)","title_lc":"медовая паста с куркумой и имбирем («золотая паста»)","time":"","yield":"","minutes":null,"ingredients":[{"text":"Натуральный мёд — 200 г","name":"Натуральный мёд","qty":"200 г","type":"item"},{"text":"Куркума — 2 ч. л","name":"Куркума","qty":"2 ч. л","type":"item"},{"text":"Корица — 1 ч. л","name":"Корица","qty":"1 ч. л","type":"item"},{"text":"Сухой имбирь — 0,5 ч. л","name":"Сухой имбирь","qty":"0,5 ч. л","type":"item"},{"text":"Кокосовое масло (или масло гхи / оливковое) — 1 ст. л","name":"Кокосовое масло (или масло гхи / оливковое)","qty":"1 ст. л","type":"item"},{"text":"Чёрный перец — 1 щепотка","name":"Чёрный перец","qty":"1 щепотка","type":"item"}],"steps":["Тщательно смешать мёд, куркуму, корицу, сухой имбирь, чёрный перец и масло до однородной пасты. Переложить в чистую баночку."],"tips":["Совет. Употреблять по 1 ч. л. утром натощак либо добавлять в кашу или к сырникам"],"source":"base"},{"num":44,"section":"V","section_title":"Соусы, пасты и заготовки","section_color":"#7a4f6d","title":"МАРИНОВАННЫЕ кабачки быстрого приготовления (без варки / на зиму)","title_lc":"маринованные кабачки быстрого приготовления (без варки / на зиму)","time":"","yield":"","minutes":null,"ingredients":[{"text":"Кабачки — 1 кг","name":"Кабачки","qty":"1 кг","type":"item"},{"text":"Перец болгарский — 300 г","name":"Перец болгарский","qty":"300 г","type":"item"},{"text":"Морковь — 300 г","name":"Морковь","qty":"300 г","type":"item"},{"text":"Чеснок — 2 зубчика","name":"Чеснок","qty":"2 зубчика","type":"item"},{"text":"Масло растительное — 40 г","name":"Масло растительное","qty":"40 г","type":"item"},{"text":"Уксус 9% — 40 г","name":"Уксус 9%","qty":"40 г","type":"item"},{"text":"Сахар — 2 ст. л","name":"Сахар","qty":"2 ст. л","type":"item"},{"text":"Соль — 1 ст. л","name":"Соль","qty":"1 ст. л","type":"item"},{"text":"Паприка — 2 ч. л","name":"Паприка","qty":"2 ч. л","type":"item"},{"text":"Чёрный молотый перец — 1 ч. л","name":"Чёрный молотый перец","qty":"1 ч. л","type":"item"}],"steps":["Нарезать кабачки, болгарский перец и морковь (тонкой соломкой или слайсами), измельчить чеснок.","Добавить соль, сахар, специи, растительное масло и уксус, хорошо перемешать.","Оставить мариноваться на 1 час, затем переложить в банку и залить выделившимся соком."],"tips":["Совет. Если планируете закатывать на зиму: протушить овощи 15 минут после закипания и разложить по стерилизованным банкам"],"source":"base"},{"num":46,"section":"V","section_title":"Соусы, пасты и заготовки","section_color":"#7a4f6d","title":"ДОМАШНИЙ разрыхлитель для теста","title_lc":"домашний разрыхлитель для теста","time":"","yield":"","minutes":null,"ingredients":[{"text":"Пищевая сода — 1 ч. л","name":"Пищевая сода","qty":"1 ч. л","type":"item"},{"text":"Лимонная кислота — 1 ч. л","name":"Лимонная кислота","qty":"1 ч. л","type":"item"},{"text":"Любой крахмал (кукурузный или картофельный) — 3 ч. л","name":"Любой крахмал (кукурузный или картофельный)","qty":"3 ч. л","type":"item"}],"steps":["Тщательно смешать все сухие ингредиенты в чистой сухой баночке."],"tips":["Совет. Пропорция строго 1 : 1 : 3. Хранить в плотно закрытой таре"],"source":"base"},{"num":61,"section":"V","section_title":"Соусы, пасты и заготовки","section_color":"#7a4f6d","title":"ТЫКВЕННЫЙ крем-паста с курагой и кокосовыми сливками","title_lc":"тыквенный крем-паста с курагой и кокосовыми сливками","time":"","yield":"","minutes":null,"ingredients":[{"text":"Тыква — 400 г","name":"Тыква","qty":"400 г","type":"item"},{"text":"Курага — 90 г","name":"Курага","qty":"90 г","type":"item"},{"text":"Кокосовые сливки — 50 г","name":"Кокосовые сливки","qty":"50 г","type":"item"},{"text":"Лимонный сок — 2–3 ст. л. (по вкусу)","name":"Лимонный сок","qty":"2–3 ст. л. (по вкусу)","type":"item"}],"steps":["Тыкву нарезать на мелкие кусочки и запечь (или отварить в небольшом количестве воды) до мягкости.","Курагу промыть и залить тёплой водой на 20 минут.","Соединить запечённую тыкву, курагу и кокосовые сливки, пробить погружным блендером до однородной кремовой консистенции. В конце вмешать лимонный сок.","Переложить в баночки и хранить в холодильнике."],"tips":["Совет. Можно использовать как намазку на хлеб, соус к каше, сырникам и блинам или как десертный крем"],"source":"base"}]}</script>
+<script>
+(function(){
+'use strict';
+const BASE = JSON.parse(document.getElementById('data').textContent);
+const SECTIONS = BASE.sections;
+const SEC = {}; SECTIONS.forEach(s => SEC[s.numeral] = s);
+const BASE_RECIPES = BASE.recipes;
+const BASE_NUMS = new Set(BASE_RECIPES.map(r => r.num));
+const LS_USER = 'recipes.user.v1', LS_FAV = 'recipes.favs.v1';
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+
+/* ---------- утилиты ---------- */
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function norm(s){ return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim(); }
+function loadJSON(key, def){ try{ const v = JSON.parse(localStorage.getItem(key)); return v == null ? def : v; }catch(e){ return def; } }
+function saveJSON(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){ toast('Не удалось сохранить: хранилище недоступно'); } }
+let toastT = 0;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
+
+/* ---------- разбор времени и ингредиентов ---------- */
+function parseMinutes(s){
+  if(!s) return null;
+  let low = String(s).toLowerCase().replace(/ё/g, 'е'), total = 0, found = false;
+  const rx = /(\d+(?:[.,]\d+)?)\s*(?:–|-)?\s*(\d+(?:[.,]\d+)?)?\s*(мин|час|ч\b|дн|день|дней|сут)/gi;
+  let m;
+  while((m = rx.exec(low))){
+    const val = parseFloat((m[2] || m[1]).replace(',', '.'));
+    const unit = m[3].toLowerCase();
+    found = true;
+    if(unit.startsWith('мин')) total += val;
+    else if(unit.startsWith('час') || unit === 'ч') total += val * 60;
+    else total += val * 1440;
+  }
+  if(low.indexOf('ночь') >= 0 && !found){ found = true; total += 480; }
+  if(!found){
+    const d = /(\d+)\s*(?:–\d+)?\s*(дн|день|дней)/.exec(low);
+    if(d) return parseInt(d[1], 10) * 1440;
+  }
+  return found ? Math.round(total) : null;
+}
+function splitTime(raw){
+  raw = String(raw || '').replace(/\s+/g, ' ').trim();
+  if(!raw) return {time:'', yield:'', minutes:null};
+  const parts = raw.split('·').map(s => s.trim()).filter(Boolean);
+  let time = '', y = '';
+  for(const p of parts){
+    if(!time && /(мин|час|ч\b|ночь|дн|день|дней|утро|вечер|сут)/i.test(p)) time = p;
+    else if(!y) y = p;
+    else y += ' · ' + p;
+  }
+  if(!time && y && /(мин|час|ночь|дн|день|дней)/i.test(y)){ time = y; y = ''; }
+  return {time: time, yield: y, minutes: parseMinutes(time)};
+}
+const DASH = /\s+[—–]\s+|\s+-\s+/;
+function parseIng(text){
+  text = String(text || '').replace(/\s+/g, ' ').trim();
+  const m = DASH.exec(text);
+  let name = text, qty = '';
+  if(m){ name = text.slice(0, m.index).trim(); qty = text.slice(m.index + m[0].length).trim(); }
+  return {type:'item', text: text, name: name, qty: qty};
+}
+function parseIngredientLines(text){
+  const out = [];
+  String(text || '').split(/\r?\n/).forEach(line => {
+    line = line.replace(/\s+/g, ' ').trim();
+    if(!line) return;
+    if(/^#/.test(line) || (/[:：]$/.test(line) && !DASH.test(line))){
+      out.push({type:'heading', text: line.replace(/^#+\s*/, '').replace(/[:：]$/, '').trim()});
+    } else {
+      out.push(parseIng(line.replace(/^[·•\-–—]\s*/, '')));
+    }
+  });
+  return out;
+}
+function parseStepsLines(text){
+  return String(text || '').split(/\r?\n/).map(s => s.replace(/^\s*\d+\s*[.)]\s*/, '').trim()).filter(s => s.length > 0);
+}
+
+/* ---------- пользовательские рецепты ---------- */
+function canonicalFromRaw(r, secMap){
+  r = r || {};
+  let num = parseInt(r.num, 10);
+  if(!isFinite(num) || num <= 0) num = 0;
+  let section = String(r.section || 'I').toUpperCase().replace(/[^IVX]/g, '');
+  if(!SEC[section]) section = 'I';
+  let time = r.time == null ? '' : String(r.time);
+  let yieldS = r.yield == null ? '' : String(r.yield);
+  let minutes = (r.minutes === null || r.minutes === undefined) ? null : r.minutes;
+  if(r.yield === undefined){
+    const sp = splitTime(time); time = sp.time; yieldS = sp.yield; minutes = sp.minutes;
+  } else if(minutes === null){
+    minutes = parseMinutes(time);
+  }
+  const ings = [];
+  (Array.isArray(r.ingredients) ? r.ingredients : []).forEach(x => {
+    if(typeof x === 'string'){
+      const t = x.replace(/\s+/g, ' ').trim();
+      if(!t) return;
+      if(/^#/.test(t) || (/[:：]$/.test(t) && !DASH.test(t))) ings.push({type:'heading', text: t.replace(/^#+\s*/, '').replace(/[:：]$/, '').trim()});
+      else ings.push(parseIng(t.replace(/^[·•\-–—]\s*/, '')));
+    } else if(x && (x.type === 'heading' || x.heading)){
+      ings.push({type:'heading', text: String(x.text || x.heading).replace(/[:：]$/, '').trim()});
+    } else if(x && (x.text || x.name)){
+      const t = x.text || [x.name, x.qty].filter(Boolean).join(' — ');
+      ings.push(parseIng(t));
+    }
+  });
+  const steps = (Array.isArray(r.steps) ? r.steps : []).map(s => String(s).replace(/\s+/g, ' ').trim()).filter(s => s.length > 0);
+  const tips = (Array.isArray(r.tips) ? r.tips : (r.tips ? [r.tips] : [])).map(s => String(s).replace(/\s+/g, ' ').trim()).filter(s => s.length > 0);
+  const sec = SEC[section];
+  const title = String(r.title || '').replace(/\s+/g, ' ').trim();
+  return {
+    num: num, section: section, section_title: sec.title, section_color: sec.color, title: title,
+    title_lc: norm(title), time: time.trim(), yield: yieldS.trim(), minutes: minutes,
+    ingredients: ings, steps: steps, tips: tips, source: 'user'
+  };
+}
+let userRecipes = loadJSON(LS_USER, []);
+if(!Array.isArray(userRecipes)) userRecipes = [];
+userRecipes = userRecipes.map(r => canonicalFromRaw(r)).filter(r => r.title);
+let favs = new Set((loadJSON(LS_FAV, []) || []).map(Number).filter(n => isFinite(n)));
+
+function allRecipes(){
+  const extra = userRecipes.filter(r => r.num && !BASE_NUMS.has(r.num));
+  return BASE_RECIPES.concat(extra);
+}
+function nextNum(){
+  let mx = 0;
+  allRecipes().forEach(r => { if(r.num > mx) mx = r.num; });
+  return mx + 1;
+}
+function persistUser(){ saveJSON(LS_USER, userRecipes); }
+function persistFavs(){ saveJSON(LS_FAV, Array.from(favs)); }
+
+/* ---------- стемминг и холодильник ---------- */
+const STOP = new Set(['и','или','для','с','со','в','во','на','из','по','без','до','к','ко','о','об','от','под','над','при','а','но','же','ли','не','как','что','это','extra','virgin','по','вкусу','шт','ст','ч','л','г','кг','мл','гр','пары','вкус','нужен','нужна','нужно','свежий','свежая','свежее','свежие','молотый','молотая','молотое','молотые','крупный','крупная','мелкий','мелко','небольшой','небольшая','средний','средняя','сухой','сухая','готовый','готовая','готовые']);
+const SYN = {
+  'курица':'куриц','курицы':'куриц','курицу':'куриц','куриная':'куриц','куриное':'куриц','куриный':'куриц','куриные':'куриц','куриной':'куриц','куриного':'куриц','куриных':'куриц','куриным':'куриц','кур':'куриц',
+  'помидор':'томат','помидоры':'томат','помидоров':'томат','помидора':'томат','помидоры':'томат','томат':'томат','томаты':'томат','томатов':'томат','томатная':'томат','томатный':'томат','томатное':'томат','томатные':'томат',
+  'картошка':'картоф','картофель':'картоф','картофеля':'картоф','картофельные':'картоф','картофельный':'картоф','картофельная':'картоф','картофелин':'картоф',
+  'яйцо':'яйц','яйца':'яйц','яиц':'яйц','яйцо':'яйц','яичный':'яйц','яичная':'яйц','яичные':'яйц','яичного':'яйц','яичных':'яйц',
+  'свекла':'свекл','свёкла':'свекл','свеклы':'свекл','свеклу':'свекл','свекольный':'свекл','свекольная':'свекл',
+  'морковь':'морков','морковка':'морков','моркови':'морков','морковью':'морков','морковный':'морков','морковная':'морков',
+  'лук':'лук','лука':'лук','луком':'лук','луковица':'лук','луковицы':'лук','луковиц':'лук','репчатый':'лук',
+  'чеснок':'чеснок','чеснока':'чеснок','чесноком':'чеснок','чесночный':'чеснок','чесночная':'чеснок','чесночные':'чеснок','зубчик':'чеснок','зубчика':'чеснок',
+  'сахар':'сахар','сахара':'сахар','сахарный':'сахар','сахарная':'сахар',
+  'мука':'мук','муки':'мук','муку':'мук','мукой':'мук','пшеничная':'мук','ржаная':'мук','нутовая':'мук','овсяная':'мук','кукурузная':'мук','рисовая':'мук','гречневая':'мук','цельнозерновая':'мук',
+  'молоко':'молок','молока':'молок','молоком':'молок','молочный':'молок','молочная':'молок',
+  'сливки':'сливк','сливок':'сливк','сливках':'сливк','сливочное':'масл','сливочный':'масл','сливочного':'масл','масло':'масл','масла':'масл','маслом':'масл','масле':'масл',
+  'сыр':'сыр','сыра':'сыр','сыром':'сыр','сырный':'сыр','сырная':'сыр','сырное':'сыр',
+  'творог':'творог','творога':'творог','творожный':'творог','творожная':'творог','творожное':'творог','творожные':'творог',
+  'сметана':'сметан','сметаны':'сметан','сметану':'сметан','сметаной':'сметан',
+  'вода':'вод','воды':'вод','воду':'вод','водой':'вод','воде':'вод',
+  'соль':'сол','соли':'сол','солью':'сол',
+  'перец':'перц','перца':'перц','перцем':'перц','перчиком':'перц',
+  'орехи':'орех','орехов':'орех','орех':'орех','грецкие':'орех','грецких':'орех','миндаль':'орех','миндаля':'орех','кешью':'орех','фундук':'орех',
+  'зелень':'зелен','зелени':'зелен','зеленью':'зелен','укроп':'укроп','петрушка':'петрушк','петрушки':'петрушк','кинза':'кинз','базилик':'базилик',
+  'кабачок':'кабач','кабачка':'кабач','кабачки':'кабач','кабачков':'кабач','кабачковая':'кабач','кабачковые':'кабач',
+  'баклажан':'баклаж','баклажаны':'баклаж','баклажанов':'баклаж','баклажана':'баклаж',
+  'тыква':'тыкв','тыквы':'тыкв','тыкву':'тыкв','тыквенный':'тыкв','тыквенная':'тыкв','тыквенное':'тыкв','тыквенные':'тыкв',
+  'яблоко':'яблок','яблоки':'яблок','яблок':'яблок','яблочный':'яблок','яблочная':'яблок','яблочное':'яблок','яблочные':'яблок',
+  'банан':'банан','бананы':'банан','бананов':'банан','банановый':'банан','банановая':'банан','банановое':'банан',
+  'лимон':'лимон','лимона':'лимон','лимонный':'лимон','лимонная':'лимон','лимонного':'лимон',
+  'вода':'вод','воды':'вод','воду':'вод','водой':'вод',
+  'крахмал':'крахмал','крахмала':'крахмал','разрыхлитель':'разрыхл','разрыхлителя':'разрыхл','сода':'сод','соды':'сод','соду':'сод','содой':'сод',
+  'ванилин':'ванил','ванильный':'ванил','ванильная':'ванил','ванильного':'ванил','ваниль':'ванил','ванилью':'ванил',
+  'какао':'какао','шоколад':'шоколад','шоколадный':'шоколад','шоколадная':'шоколад','шоколадное':'шоколад','шоколадные':'шоколад','шоколада':'шоколад',
+  'корица':'кориц','корицы':'кориц','корицей':'кориц','коричный':'кориц',
+  'мед':'мед','меда':'мед','мёд':'мед','медом':'мед','медовый':'мед','медовая':'мед','медово':'мед',
+  'оливковое':'оливк','оливковый':'оливк','оливковая':'оливк','оливкового':'оливк','растительное':'раст','растительный':'раст','подсолнечное':'подсолн','кукурузное':'кукурузн','кокосовое':'кокос','кокосовый':'кокос','кокосовая':'кокос','кокосового':'кокос','кокосовое':'кокос',
+  'говядина':'говяд','говядины':'говяд','говяжий':'говяд','говяжья':'говяд','говядину':'говяд','свинина':'свинин','свинины':'свинин','свиной':'свинин','фарш':'фарш','фарша':'фарш','куриный':'куриц','куриного':'куриц','куриная':'куриц','куриное':'куриц','куриные':'куриц','куриной':'куриц','куриных':'куриц',
+  'рыба':'рыб','рыбы':'рыб','рыбный':'рыб','рыбная':'рыб','рыбное':'рыб','горбуша':'горбуш','горбуши':'горбуш','тунец':'тунц','тунца':'тунц','тунцом':'тунц','лосось':'лосос','лосося':'лосос','семга':'семг','сёмга':'семг','сельдь':'сельд','селедка':'сельд','скумбрия':'скумбр','треска':'треск','минтай':'минтай',
+  'фасоль':'фасол','фасоли':'фасол','чечевица':'чечевиц','чечевицы':'чечевиц','чечевицу':'чечевиц','чечевичная':'чечевиц','чечевичное':'чечевиц','горошек':'горош','горошка':'горош','горох':'горох','нут':'нут','нута':'нут','нутовая':'нут','нутовые':'нут','нутовый':'нут','кукуруза':'кукуруз','кукурузы':'кукуруз','кукурузный':'кукуруз','кукурузная':'кукуруз',
+  'брокколи':'броккол','шпинат':'шпинат','шпината':'шпинат','цветная':'цветн','капуста':'капуст','капусты':'капуст','капустный':'капуст','пекинская':'капуст',
+  'майонез':'майонез','майонеза':'майонез','горчица':'горчиц','горчицы':'горчиц','горчичный':'горчиц','кетчуп':'кетчуп','томатная':'томат','томатной':'томат','паста':'паст','пасты':'паст','томатная паста':'паст',
+  'соевый':'соев','соевого':'соев','соевая':'соев','соус':'соус','соуса':'соус','соусом':'соус',
+  'сгущенка':'сгущен','сгущёнка':'сгущен','сгущенное':'сгущен','сгущённое':'сгущен','сгущенного':'сгущен',
+  'печенье':'печен','печенья':'печен','печенье':'печен','крекер':'крекер','крекеры':'крекер','вафли':'вафл','вафель':'вафл','вафля':'вафл','вафельный':'вафл','вафельные':'вафл',
+  'рис':'рис','риса':'рис','рисовый':'рис','рисовая':'рис','рисовая':'рис','рисовое':'рис','гречка':'гречк','гречки':'гречк','гречневая':'гречк','овсянка':'овсян','овсяные':'овсян','овсяных':'овсян','овсяная':'овсян','хлопья':'хлоп','хлопьев':'хлоп',
+  'мак':'мак','мака':'мак','кунжут':'кунжут','кунжута':'кунжут','семена':'семен','семечки':'семеч','семян':'семен','семена чиа':'чиа','чиа':'чиа',
+  'грибы':'гриб','грибов':'гриб','шампиньоны':'шампиньон','шампиньонов':'шампиньон','вешенки':'вешенк',
+  'петрушка':'петрушк','укроп':'укроп','лук зеленый':'лук','перо':'лук','зеленый лук':'лук','зелёный лук':'лук',
+  'гранат':'гранат','граната':'гранат','зерна граната':'гранат','зёрна граната':'гранат',
+  'изюм':'изюм','изюма':'изюм','курага':'кураг','кураги':'кураг','чернослив':'чернослив','цукаты':'цукат','цукатов':'цукат','финики':'финик','фиников':'финик',
+  'апельсин':'апельсин','апельсина':'апельсин','апельсиновый':'апельсин','апельсиновая':'апельсин','апельсинов':'апельсин','мандарин':'мандарин','грейпфрут':'грейпфрут',
+  'груша':'груш','груши':'груш','грушу':'груш','грушевый':'груш','грушевая':'груш','персик':'персик','персики':'персик','персиков':'персик','слива':'слив','сливы':'слив','сливу':'слив','вишня':'вишн','вишни':'вишн','черешня':'черешн','смородина':'смородин','смородины':'смородин','малина':'малин','малины':'малин','клубника':'клубник','клубники':'клубник','клубничный':'клубник','земляника':'земляник','клюква':'клюкв','клюквы':'клюкв','брусника':'брусник','брусники':'брусник','черника':'черник','черники':'черник',
+  'мясо':'мяс','мяса':'мяс','мясной':'мяс','мясная':'мяс','мясное':'мяс','мясные':'мяс','свиной':'свин','свинина':'свин','свинины':'свин','свиные':'свин','свиная':'свин','говяжий':'говяд','говядина':'говяд','говядины':'говяд','говяжья':'говяд','говяжье':'говяд','баранина':'баранин','баранины':'баранин','индейка':'индейк','индейки':'индейк','индюшатина':'индейк','утка':'утк','утки':'утк','утки':'утк',
+  'колбаса':'колбас','колбасы':'колбас','колбасу':'колбас','колбасный':'колбас','сосиски':'сосис','сосисок':'сосис','ветчина':'ветчин','ветчины':'ветчин','бекон':'бекон','бекона':'бекон','сало':'сал','сала':'сал',
+  'вода':'вод','бульон':'бульон','бульона':'бульон','бульоном':'бульон','бульонный':'бульон','бульонные':'бульон','кубик':'бульон'
+};
+const ENDS = ['иями','ями','ами','ией','ого','его','ому','ему','ыми','ими','ость','ости','ой','ей','ый','ий','ая','яя','ое','ее','ые','ие','ую','юю','ом','ем','ым','им','ах','ях','ов','ев','ию','ия','ье','ья','ьи','ам','ям','у','ю','а','я','ы','и','е','о','ь','й'];
+function stemWord(w){
+  w = norm(w).replace(/[^а-яa-z0-9-]/g, '');
+  if(!w) return '';
+  if(SYN[w]) return SYN[w];
+  for(const e of ENDS){
+    if(w.length - e.length >= 3 && w.endsWith(e)){ w = w.slice(0, -e.length); break; }
+  }
+  if(SYN[w]) return SYN[w];
+  return w;
+}
+function words(s){
+  return norm(s).replace(/[^а-яa-z0-9\s-]/g, ' ').split(/\s+/).filter(w => w.length >= 3 && !STOP.has(w) && !/^\d/.test(w));
+}
+function productTokens(p){
+  return words(p).map(stemWord).filter(t => t.length >= 3);
+}
+function ingTokenSet(name){
+  const out = [];
+  words(name).forEach(w => {
+    let sw = SYN[w] || stemWord(w);
+    if(sw.length >= 3) out.push(sw);
+    // части составных слов через дефис
+    if(w.indexOf('-') >= 0) w.split('-').forEach(part => { const t = stemWord(part); if(t.length >= 3) out.push(t); });
+  });
+  return out;
+}
+function tokenMatch(a, b){
+  if(a === b) return true;
+  if(a.length >= 6 && b.length >= 6 && (a.indexOf(b) === 0 || b.indexOf(a) === 0)) return true;
+  return false;
+}
+function ingMatches(name, prodTokens){
+  if(!prodTokens.length) return false;
+  const toks = ingTokenSet(name);
+  return prodTokens.every(pt => toks.some(t => tokenMatch(t, pt)));
+}
+function fridgeMatch(r, products){
+  const ptoks = products.map(productTokens).filter(a => a.length);
+  const items = r.ingredients.filter(x => x.type === 'item');
+  if(!items.length || !ptoks.length) return null;
+  let matched = 0;
+  const missing = [];
+  items.forEach(it => {
+    const ok = ptoks.some(pt => ingMatches(it.name, pt));
+    if(ok) matched++; else missing.push(it.name);
+  });
+  return {matched: matched, total: items.length, missing: missing};
+}
+
+/* ---------- состояние и фильтрация ---------- */
+const state = {q:'', section:'all', time:'any', favOnly:false, fridgeOpen:false, products:[]};
+let HAY = new Map();
+function haystack(r){
+  if(HAY.has(r.num)) return HAY.get(r.num);
+  const parts = [r.title];
+  r.ingredients.forEach(x => parts.push(x.type === 'heading' ? x.text : (x.name + ' ' + x.qty)));
+  parts.push((r.steps || []).join(' '));
+  parts.push((r.tips || []).join(' '));
+  const h = norm(parts.join(' '));
+  HAY.set(r.num, h);
+  return h;
+}
+function filtered(){
+  const all = allRecipes();
+  const q = norm(state.q);
+  const qt = q ? q.split(/\s+/).filter(Boolean) : [];
+  let list = all.filter(r => {
+    if(state.section !== 'all' && r.section !== state.section) return false;
+    if(state.favOnly && !favs.has(r.num)) return false;
+    if(state.time !== 'any'){
+      const m = r.minutes;
+      if(m == null) return false;
+      if(state.time === '15' && !(m <= 15)) return false;
+      if(state.time === '30' && !(m <= 30)) return false;
+      if(state.time === '60' && !(m <= 60)) return false;
+      if(state.time === 'long' && !(m > 60)) return false;
+    }
+    if(qt.length){
+      const h = haystack(r);
+      if(!qt.every(t => h.indexOf(t) >= 0)) return false;
+    }
+    return true;
+  });
+  const scored = list.map(r => {
+    let score = 0, fm = null;
+    if(qt.length){
+      const title = norm(r.title);
+      qt.forEach(t => { if(title.indexOf(t) >= 0) score += 3; else score += 1; });
+    }
+    if(state.products.length){
+      fm = fridgeMatch(r, state.products);
+      if(!fm || fm.matched === 0) return null;
+    }
+    return {r: r, score: score, fm: fm};
+  }).filter(Boolean);
+  if(state.products.length){
+    scored.sort((a, b) => (a.fm.missing.length - b.fm.missing.length) || (b.fm.matched - a.fm.matched) || (state.favOnly ? 0 : 0) || a.r.num - b.r.num);
+  } else if(qt.length){
+    scored.sort((a, b) => (b.score - a.score) || a.r.num - b.r.num);
+  }
+  return scored;
+}
+
+/* ---------- отрисовка ---------- */
+const ICON_TIME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>';
+const ICON_YIELD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M4 7h10M4 17h7"/></svg>';
+const ICON_STAR = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z"/></svg>';
+const ICON_X = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function countLabel(n){ const m = n % 100, d = n % 10; const w = (m > 10 && m < 20) ? 'рецептов' : d === 1 ? 'рецепт' : (d >= 2 && d <= 4) ? 'рецепта' : 'рецептов'; return n + ' ' + w; }
+
+function renderControls(){
+  const all = allRecipes();
+  const counts = {}; all.forEach(r => counts[r.section] = (counts[r.section] || 0) + 1);
+  let h = '<div class="chips"><button class="chip' + (state.section === 'all' ? ' on' : '') + '" data-sec="all">Все <span class="n">' + all.length + '</span></button></div><div class="sep-v"></div><div class="chips">';
+  SECTIONS.forEach(s => {
+    h += '<button class="chip' + (state.section === s.numeral ? ' on' : '') + '" data-sec="' + s.numeral + '" style="--c:' + s.color + '"><span class="dot"></span>' + s.numeral + ' · ' + esc(s.title) + ' <span class="n">' + (counts[s.numeral] || 0) + '</span></button>';
+  });
+  h += '</div>';
+  $('#secChips').innerHTML = h;
+  const times = [['any','Любое время'],['15','до 15 мин'],['30','до 30 мин'],['60','до 60 мин'],['long','больше часа']];
+  let th = '<div class="chips">';
+  times.forEach(t => { th += '<button class="chip' + (state.time === t[0] ? ' on' : '') + '" data-time="' + t[0] + '">' + t[1] + '</button>'; });
+  th += '</div>';
+  $('#timeChips').innerHTML = th;
+  const f = $('#favBtn');
+  f.classList.toggle('active', state.favOnly);
+  $('#favCnt').textContent = favs.size;
+  const ft = $('#fridgeToggle');
+  if(ft) ft.classList.toggle('active', state.fridgeOpen);
+}
+
+function cardHtml(res){
+  const r = res.r, c = r.section_color;
+  const ings = r.ingredients.filter(x => x.type === 'item');
+  let prev = '';
+  ings.slice(0, 4).forEach(it => {
+    prev += '<li>' + (it.qty ? '<b>' + esc(it.name) + '</b> — ' + esc(it.qty) : esc(it.name)) + '</li>';
+  });
+  if(ings.length > 4) prev += '<li class="more">и ещё ' + (ings.length - 4) + '</li>';
+  let meta = '';
+  if(r.time) meta += '<span>' + ICON_TIME + esc(r.time) + '</span>';
+  if(r.yield) meta += '<span>' + ICON_YIELD + esc(r.yield) + '</span>';
+  let badge = '';
+  if(res.fm){
+    const miss = res.fm.missing;
+    if(!miss.length){
+      badge = '<div class="fridge-badge">Можно готовить — все ингредиенты есть</div>';
+    } else {
+      let txt = miss.slice(0, 4).join(', ');
+      if(miss.length > 4) txt += ' и ещё ' + (miss.length - 4);
+      badge = '<div class="fridge-badge part">Есть ' + res.fm.matched + ' из ' + res.fm.total + '<small>Не хватает: ' + esc(txt) + '</small></div>';
+    }
+  }
+  const mine = r.source === 'user' ? '<span class="mine">мой</span>' : '';
+  return '<article class="card" tabindex="0" data-num="' + r.num + '" style="--c:' + c + '">' +
+    '<div class="card-top"><span class="num">№ ' + String(r.num).padStart(2, '0') + '</span><span class="secname">' + esc(r.section_title) + '</span>' + mine +
+    '<button class="icon-btn star' + (favs.has(r.num) ? ' on' : '') + '" data-fav="' + r.num + '" title="В избранное" aria-label="В избранное">' + ICON_STAR + '</button></div>' +
+    '<h3>' + esc(r.title) + '</h3>' +
+    (meta ? '<div class="meta">' + meta + '</div>' : '') +
+    '<ul class="ing-prev">' + prev + '</ul>' + badge + '</article>';
+}
+
+function render(){
+  renderControls();
+  const list = filtered();
+  const total = allRecipes().length;
+  $('#brandSub').textContent = 'домашняя кухня · ' + countLabel(total);
+  $('#grid').innerHTML = list.map(cardHtml).join('');
+  $('#empty').hidden = list.length > 0;
+  const active = state.q || state.section !== 'all' || state.time !== 'any' || state.favOnly || state.products.length;
+  let st = 'Найдено: <b>' + list.length + '</b> из ' + total;
+  if(state.products.length) st += ' · подбор по продуктам: <b>' + esc(state.products.join(', ')) + '</b>';
+  if(active) st += ' <button class="link-btn" id="resetLink">сбросить</button>';
+  $('#status').innerHTML = st;
+  renderFridge();
+}
+
+/* ---------- холодильник ---------- */
+const ADJ_END = /(ый|ий|ая|яя|ое|ее|ые|ие|ого|ему|ой|ей|ую|юю|ым|им|ых|их)$/;
+function buildProductDict(){
+  const map = new Map();
+  allRecipes().forEach(r => r.ingredients.forEach(x => {
+    if(x.type !== 'item') return;
+    words(x.name).forEach(w => {
+      const key = SYN[w] || stemWord(w);
+      if(key.length < 3) return;
+      if(!map.has(key)) map.set(key, {raws: new Map(), count: 0});
+      const e = map.get(key);
+      e.raws.set(w, (e.raws.get(w) || 0) + 1);
+      e.count++;
+    });
+  }));
+  map.forEach(e => {
+    const arr = Array.from(e.raws.entries()).sort((a, b) => ((ADJ_END.test(a[0]) ? 1 : 0) - (ADJ_END.test(b[0]) ? 1 : 0)) || (b[1] - a[1]));
+    e.display = arr[0][0];
+  });
+  return map;
+}
+function renderFridge(){
+  $('#fridgePanel').hidden = !state.fridgeOpen;
+  $('#selectedProducts').innerHTML = state.products.map((p, i) => '<span class="sel-chip">' + esc(p) + '<button data-rm="' + i + '" aria-label="Убрать">×</button></span>').join('');
+  const dict = buildProductDict();
+  const cur = new Set(state.products.map(p => (productTokens(p)[0] || norm(p))));
+  const pop = Array.from(dict.entries()).filter(([k, v]) => !STOP.has(v.display) && v.count >= 3).sort((a, b) => b[1].count - a[1].count).slice(0, 22);
+  $('#popularProducts').innerHTML = pop.map(([k, v]) => {
+    const added = cur.has(k);
+    return '<button class="chip' + (added ? ' added' : '') + '" data-pop="' + esc(v.display) + '">' + (added ? '✓ ' : '+ ') + esc(v.display) + '</button>';
+  }).join('');
+  const opts = Array.from(dict.values()).sort((a, b) => b.count - a.count).slice(0, 250);
+  $('#productList').innerHTML = opts.map(v => '<option value="' + esc(v.display) + '"></option>').join('');
+}
+function addProduct(p){
+  p = String(p || '').replace(/\s+/g, ' ').trim();
+  if(!p) return;
+  const key = norm(p);
+  if(state.products.some(x => norm(x) === key)) return;
+  state.products.push(p);
+  render();
+}
+
+/* ---------- избранное ---------- */
+function toggleFav(num){
+  if(favs.has(num)) favs.delete(num); else favs.add(num);
+  persistFavs();
+  render();
+  const modal = $('#modal');
+  const sb = $('.modal-star', modal);
+  if(sb && Number(sb.dataset.fav) === num){ sb.classList.toggle('on', favs.has(num)); }
+}
+
+/* ---------- модальное окно рецепта ---------- */
+let lastFocus = null;
+function openOverlay(html){
+  lastFocus = document.activeElement;
+  $('#overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  $('#modal').innerHTML = html;
+  const ov = $('#overlay');
+  ov.scrollTop = 0;
+  const close = $('.close-x', $('#modal'));
+  if(close) close.focus();
+}
+function closeOverlay(){
+  $('#overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  $('#modal').innerHTML = '';
+  if(location.hash) history.replaceState(null, '', location.pathname + location.search);
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+function openRecipe(num){
+  const r = allRecipes().find(x => x.num === num);
+  if(!r) return;
+  const c = r.section_color;
+  let ings = '';
+  r.ingredients.forEach(x => {
+    if(x.type === 'heading') ings += '<li class="grp">' + esc(x.text) + '</li>';
+    else ings += '<li class="item" data-check><span class="nm">' + esc(x.name) + '</span>' + (x.qty ? ' <span class="qt">— ' + esc(x.qty) + '</span>' : '') + '</li>';
+  });
+  let steps = '';
+  if(r.steps && r.steps.length){
+    steps = '<ol class="steps-list">' + r.steps.map(s => '<li data-check>' + esc(s) + '</li>').join('') + '</ol>';
+  } else {
+    steps = '<p class="nosteps">Приготовление не указано в источнике.</p>';
+  }
+  const tips = (r.tips || []).map(t => '<div class="tip">' + esc(t) + '</div>').join('');
+  const mine = r.source === 'user';
+  const html = '<div class="modal-head" style="--c:' + c + '">' +
+    '<div class="htxt"><div class="kicker">Раздел ' + r.section + ' · ' + esc(r.section_title) + ' · № ' + String(r.num).padStart(2, '0') + '</div><h2>' + esc(r.title) + '</h2></div>' +
+    '<button class="icon-btn star modal-star' + (favs.has(r.num) ? ' on' : '') + '" data-fav="' + r.num + '" title="В избранное">' + ICON_STAR + '</button>' +
+    '<button class="icon-btn close-x" data-close title="Закрыть" aria-label="Закрыть">' + ICON_X + '</button></div>' +
+    '<div class="modal-body" style="--c:' + c + '">' +
+    ((r.time || r.yield) ? '<div class="meta">' + (r.time ? '<span>' + ICON_TIME + esc(r.time) + '</span>' : '') + (r.yield ? '<span>' + ICON_YIELD + esc(r.yield) + '</span>' : '') + '</div>' : '') +
+    '<div class="mgrid"><div><h4>Ингредиенты</h4><ul class="ing-list">' + (ings || '<li class="nosteps">Состав не указан.</li>') + '</ul></div>' +
+    '<div><h4>Приготовление</h4>' + steps + tips + '</div></div>' +
+    '<div class="modal-actions">' +
+    (mine ? '<button class="btn" id="editRecipeBtn">Редактировать</button><button class="btn danger" id="deleteRecipeBtn">Удалить</button>' : '') +
+    '<span class="sp"></span><button class="btn" id="copyRecipeBtn">Скопировать текст</button><button class="btn primary" data-close>Готово</button></div></div>';
+  openOverlay(html);
+  if(location.protocol !== 'file:') history.replaceState(null, '', '#r' + r.num); else location.hash = 'r' + r.num;
+  const m = $('#modal');
+  $$('[data-check]', m).forEach(el => el.addEventListener('click', () => el.classList.toggle('done')));
+  const edit = $('#editRecipeBtn', m); if(edit) edit.addEventListener('click', () => openForm(r));
+  const del = $('#deleteRecipeBtn', m); if(del) del.addEventListener('click', () => deleteRecipe(r.num));
+  const cp = $('#copyRecipeBtn', m); if(cp) cp.addEventListener('click', () => copyRecipe(r));
+}
+function recipeText(r){
+  let s = '№ ' + String(r.num).padStart(2, '0') + ' ' + r.title + '\n';
+  s += 'Раздел: ' + r.section_title + '\n';
+  if(r.time) s += 'Время: ' + r.time + '\n';
+  if(r.yield) s += 'Выход: ' + r.yield + '\n';
+  s += '\nИнгредиенты:\n';
+  r.ingredients.forEach(x => { s += (x.type === 'heading' ? x.text + ':' : '· ' + x.text) + '\n'; });
+  s += '\nПриготовление:\n';
+  if(r.steps.length) r.steps.forEach((st, i) => { s += (i + 1) + '. ' + st + '\n'; });
+  else s += '(не указано в источнике)\n';
+  (r.tips || []).forEach(t => { s += '\n' + t + '\n'; });
+  return s;
+}
+function copyRecipe(r){
+  const txt = recipeText(r);
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(() => toast('Рецепт скопирован'), () => fallbackCopy(txt));
+  } else fallbackCopy(txt);
+}
+function fallbackCopy(txt){
+  const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); toast('Рецепт скопирован'); }catch(e){ toast('Не удалось скопировать'); }
+  document.body.removeChild(ta);
+}
+
+/* ---------- добавление и редактирование ---------- */
+function openForm(editRec){
+  const r = editRec || null;
+  const num = r ? r.num : nextNum();
+  const secOpts = SECTIONS.map(s => '<option value="' + s.numeral + '"' + ((r ? r.section : 'III') === s.numeral ? ' selected' : '') + '>' + s.numeral + ' · ' + esc(s.title) + '</option>').join('');
+  const ingText = r ? r.ingredients.map(x => x.type === 'heading' ? x.text + ':' : x.text).join('\n') : '';
+  const stepText = r ? r.steps.join('\n') : '';
+  const tipText = r ? (r.tips || []).join('\n') : '';
+  const html = '<div class="modal-head" style="--c:#a9553a"><div class="htxt"><div class="kicker">' + (r ? 'Редактирование рецепта' : 'Новый рецепт') + '</div><h2>' + (r ? '№ ' + String(num).padStart(2, '0') : 'Добавить рецепт') + '</h2></div>' +
+    '<button class="icon-btn close-x" data-close title="Закрыть" aria-label="Закрыть">' + ICON_X + '</button></div>' +
+    '<form class="form" id="recipeForm" novalidate>' +
+    '<div class="field"><label for="fTitle">Название *</label><input id="fTitle" required maxlength="140" placeholder="Например: Творожная запеканка с ягодами" value="' + esc(r ? r.title : '') + '"></div>' +
+    '<div class="row2"><div class="field"><label for="fSec">Раздел</label><select id="fSec">' + secOpts + '</select></div>' +
+    '<div class="field"><label for="fTime">Время</label><input id="fTime" placeholder="~30 минут" value="' + esc(r ? r.time : '') + '"></div></div>' +
+    '<div class="field"><label for="fYield">Выход / порции</label><input id="fYield" placeholder="4 порции" value="' + esc(r ? r.yield : '') + '"></div>' +
+    '<div class="field"><label for="fIng">Ингредиенты — по одному в строке</label><textarea id="fIng" rows="6" placeholder="Творог 5% — 400 г&#10;Яйца — 2 шт&#10;Сахар — 2 ст. л.&#10;Для соуса:&#10;Сметана — 100 г">' + esc(ingText) + '</textarea><div class="hint">Формат: «Название — количество». Строка с двоеточием в конце — подзаголовок группы.</div></div>' +
+    '<div class="field"><label for="fSteps">Приготовление — каждый шаг с новой строки</label><textarea id="fSteps" rows="6" placeholder="Разогреть духовку до 180 °C.&#10;Смешать все ингредиенты и выложить в форму.&#10;Выпекать 35–40 минут.">' + esc(stepText) + '</textarea></div>' +
+    '<div class="field"><label for="fTips">Совет (необязательно)</label><textarea id="fTips" rows="2" placeholder="Совет. Подавать тёплой со сметаной.">' + esc(tipText) + '</textarea></div>' +
+    '<div class="form-actions"><span class="form-err" id="formErr"></span><button type="button" class="btn" data-close>Отмена</button><button type="submit" class="btn primary">' + (r ? 'Сохранить' : 'Добавить рецепт') + '</button></div>' +
+    '</form>';
+  openOverlay(html);
+  const form = $('#recipeForm');
+  $('#fTitle').focus();
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const title = $('#fTitle').value.replace(/\s+/g, ' ').trim();
+    if(!title){ $('#formErr').textContent = 'Укажите название рецепта.'; $('#fTitle').focus(); return; }
+    const ings = parseIngredientLines($('#fIng').value);
+    const steps = parseStepsLines($('#fSteps').value);
+    const tips = $('#fTips').value.split(/\r?\n/).map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const section = $('#fSec').value;
+    const time = $('#fTime').value.replace(/\s+/g, ' ').trim();
+    const yieldS = $('#fYield').value.replace(/\s+/g, ' ').trim();
+    const rec = {
+      num: num, section: section, title: title, time: time, yield: yieldS, minutes: parseMinutes(time),
+      ingredients: ings, steps: steps, tips: tips, source: 'user'
+    };
+    if(r){
+      const idx = userRecipes.findIndex(x => x.num === num);
+      if(idx >= 0) userRecipes[idx] = rec; else userRecipes.push(rec);
+    } else {
+      userRecipes.push(rec);
+    }
+    persistUser();
+    HAY.delete(num);
+    closeOverlay();
+    render();
+    toast(r ? 'Рецепт сохранён' : 'Рецепт № ' + num + ' добавлен');
+  });
+}
+function deleteRecipe(num){
+  const r = userRecipes.find(x => x.num === num);
+  if(!r) return;
+  if(!confirm('Удалить рецепт «' + r.title + '»? Это действие нельзя отменить.')) return;
+  userRecipes = userRecipes.filter(x => x.num !== num);
+  favs.delete(num); persistFavs();
+  persistUser();
+  closeOverlay();
+  render();
+  toast('Рецепт удалён');
+}
+
+/* ---------- экспорт / импорт ---------- */
+function toRaw(r){
+  return {
+    num: r.num, section: r.section, title: r.title,
+    time: [r.time, r.yield].filter(Boolean).join(' · '),
+    ingredients: r.ingredients.map(x => x.type === 'heading' ? {heading: x.text} : {text: x.text}),
+    steps: r.steps.slice(), tips: (r.tips || []).slice(), page: null, source: r.source || 'base'
+  };
+}
+function download(name, text){
+  const blob = new Blob([text], {type: 'application/json;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function exportAll(){
+  const raw = {
+    title: 'РЕЦЕПТЫ · домашняя кухня',
+    sections: SECTIONS.map(s => ({numeral: s.numeral, title: s.title, count: countLabel(allRecipes().filter(r => r.section === s.numeral).length)})),
+    recipes: allRecipes().map(toRaw)
+  };
+  download('recipes.json', JSON.stringify(raw, null, 1));
+  toast('Скачан recipes.json (' + raw.recipes.length + ' рецептов)');
+}
+function exportUser(){
+  const mine = allRecipes().filter(r => r.source === 'user');
+  if(!mine.length){ toast('Своих рецептов пока нет'); return; }
+  const raw = {title: 'Мои рецепты', sections: SECTIONS.map(s => ({numeral: s.numeral, title: s.title})), recipes: mine.map(toRaw)};
+  download('my-recipes.json', JSON.stringify(raw, null, 1));
+  toast('Скачано моих рецептов: ' + mine.length);
+}
+function importFile(file){
+  const fr = new FileReader();
+  fr.onload = () => {
+    try{
+      const parsed = JSON.parse(String(fr.result));
+      const arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.recipes) ? parsed.recipes : null);
+      if(!arr) throw new Error('bad');
+      let added = 0, skipped = 0;
+      arr.forEach(item => {
+        if(!item || item.source === 'base' || (!item.source && BASE_NUMS.has(parseInt(item.num, 10)))){ skipped++; return; }
+        let rec = canonicalFromRaw(item);
+        if(!rec.title){ skipped++; return; }
+        const used = new Set(allRecipes().map(r => r.num));
+        if(!rec.num || used.has(rec.num)) rec.num = nextNum();
+        const idx = userRecipes.findIndex(x => x.num === rec.num);
+        if(idx >= 0) userRecipes[idx] = rec; else userRecipes.push(rec);
+        HAY.delete(rec.num);
+        added++;
+      });
+      persistUser();
+      render();
+      toast('Импортировано: ' + added + (skipped ? ', пропущено базовых: ' + skipped : ''));
+    }catch(e){ toast('Не удалось прочитать JSON'); }
+  };
+  fr.readAsText(file, 'utf-8');
+}
+
+/* ---------- события ---------- */
+$('#q').addEventListener('input', e => {
+  state.q = e.target.value;
+  $('#searchBox').classList.toggle('has', !!state.q);
+  render();
+});
+$('#qClr').addEventListener('click', () => { state.q = ''; $('#q').value = ''; $('#searchBox').classList.remove('has'); render(); $('#q').focus(); });
+$('#secChips').addEventListener('click', e => {
+  const b = e.target.closest('[data-sec]'); if(!b) return;
+  state.section = b.dataset.sec; render();
+});
+$('#timeChips').addEventListener('click', e => {
+  const b = e.target.closest('[data-time]'); if(!b) return;
+  state.time = b.dataset.time; render();
+});
+$('#favBtn').addEventListener('click', () => { state.favOnly = !state.favOnly; render(); });
+$('#addBtn').addEventListener('click', () => openForm(null));
+$('#fridgeToggle') && $('#fridgeToggle').addEventListener('click', () => { state.fridgeOpen = !state.fridgeOpen; render(); });
+$('#fridgeAddBtn').addEventListener('click', () => { const inp = $('#fridgeInput'); addProduct(inp.value); inp.value = ''; inp.focus(); });
+$('#fridgeInput').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); const inp = e.target; addProduct(inp.value); inp.value = ''; } });
+$('#fridgePanel').addEventListener('click', e => {
+  const rm = e.target.closest('[data-rm]');
+  if(rm){ state.products.splice(Number(rm.dataset.rm), 1); render(); return; }
+  const pop = e.target.closest('[data-pop]');
+  if(pop){ addProduct(pop.dataset.pop); return; }
+});
+$('#grid').addEventListener('click', e => {
+  const star = e.target.closest('[data-fav]');
+  if(star){ e.stopPropagation(); toggleFav(Number(star.dataset.fav)); return; }
+  const card = e.target.closest('.card');
+  if(card) openRecipe(Number(card.dataset.num));
+});
+$('#grid').addEventListener('keydown', e => {
+  if((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')){ e.preventDefault(); openRecipe(Number(e.target.dataset.num)); }
+});
+$('#overlay').addEventListener('click', e => {
+  if(e.target === $('#overlay')){ closeOverlay(); return; }
+  const st = e.target.closest('[data-fav]');
+  if(st){ toggleFav(Number(st.dataset.fav)); return; }
+  if(e.target.closest('[data-close]')) closeOverlay();
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    if($('#overlay').classList.contains('open')) closeOverlay();
+    else if($('#menu').classList.contains('open')) $('#menu').classList.remove('open');
+  }
+  if(e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName) && !$('#overlay').classList.contains('open')){
+    e.preventDefault(); $('#q').focus();
+  }
+});
+$('#status').addEventListener('click', e => {
+  if(e.target.id === 'resetLink' || e.target.id === 'resetBtn') resetAll();
+});
+$('#resetBtn').addEventListener('click', resetAll);
+function resetAll(){
+  state.q = ''; $('#q').value = ''; $('#searchBox').classList.remove('has');
+  state.section = 'all'; state.time = 'any'; state.favOnly = false; state.products = [];
+  render();
+}
+$('#menuBtn').addEventListener('click', e => { e.stopPropagation(); $('#menu').classList.toggle('open'); });
+document.addEventListener('click', e => { if(!e.target.closest('#menu') && !e.target.closest('#menuBtn')) $('#menu').classList.remove('open'); });
+$('#exportAllBtn').addEventListener('click', () => { $('#menu').classList.remove('open'); exportAll(); });
+$('#exportUserBtn').addEventListener('click', () => { $('#menu').classList.remove('open'); exportUser(); });
+$('#importBtn').addEventListener('click', () => { $('#menu').classList.remove('open'); $('#importFile').click(); });
+$('#importFile').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if(f) importFile(f); e.target.value = ''; });
+
+/* ---------- PWA ---------- */
+if(location.protocol === 'http:' || location.protocol === 'https:'){
+  const link = document.createElement('link'); link.rel = 'manifest'; link.href = 'manifest.webmanifest'; document.head.appendChild(link);
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+  }
+}
+
+/* ---------- старт ---------- */
+render();
+if(location.hash && /^#r\d+$/.test(location.hash)){
+  const n = Number(location.hash.slice(2));
+  if(allRecipes().some(r => r.num === n)) openRecipe(n);
+}
+})();
+</script>
+</body>
+</html>
