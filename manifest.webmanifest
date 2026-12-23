@@ -1,14 +1,14 @@
 {
- "name": "Рецепты · домашняя кухня",
- "short_name": "Рецепты",
+ "name": "Кулинарная книга · домашняя кухня",
+ "short_name": "Кулинарная книга",
  "description": "Домашняя коллекция рецептов: поиск по названию и ингредиентам, фильтры, подбор по продуктам, избранное и свои рецепты. Работает офлайн.",
  "lang": "ru",
  "dir": "ltr",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
- "background_color": "#faf7f2",
- "theme_color": "#a9553a",
+ "background_color": "#F6F3EB",
+ "theme_color": "#B4502F",
  "icons": [
   {
    "src": "icon-192.png",
