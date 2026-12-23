@@ -1,5 +1,5 @@
-const CACHE = 'recipes-8fa4b341';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.ico'];
+const CACHE = 'recipes-692e1529';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.ico', './icon.svg'];
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap';
 const CDN = [
   'https://cdn.jsdelivr.net/npm/lucide@1.96.0/dist/umd/lucide.min.js',
