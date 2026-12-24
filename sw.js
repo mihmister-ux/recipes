@@ -1,4 +1,4 @@
-const CACHE = 'recipes-9a347e49';
+const CACHE = 'recipes-a09f30e9';
 const CORE = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './icon.ico', './icon.svg'];
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap';
 const CDN = [
@@ -10,7 +10,7 @@ const CDN_HOSTS = /(^|\.)(jsdelivr\.net|googleapis\.com|gstatic\.com)$/;
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
-    await c.addAll(CORE);
+    await c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })));
     await Promise.allSettled(CDN.map(u => c.add(new Request(u, { mode: 'cors' }))));
     try {
       const resp = await fetch(FONT_CSS, { mode: 'cors' });
@@ -31,7 +31,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(resp => {
+    e.respondWith(fetch(req, { cache: 'no-store' }).then(resp => {
       if (resp && resp.ok) {
         const copy = resp.clone();
         caches.open(CACHE).then(c => c.put('./index.html', copy));
